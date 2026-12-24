@@ -6,103 +6,380 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../kit.css">
-<title>B 現場｜宇儷國際設計網站概念提案</title>
-<meta name="description" content="宇儷國際設計網站概念提案 B：給大單與公家標案的版本，以工廠現場照片為主角。非官方網站。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<style>
-:root{color-scheme:dark;--red:#e11d1d;--k:#0d0d0d;--w:#fff;--t-bg:#fff;--t-ink:#0d0d0d;--t-line:#cfcfcf;--t-accent:#d01616;--t-field:#f4f4f4}
-body{background:var(--k);color:var(--w);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(34px,5.4vw,76px)}a{color:inherit}.num{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
-.w{max-width:1360px;margin:auto;padding-inline:max(20px,4.5vw)}
-.hero{position:relative;min-height:calc(100svh - 40px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0d0d8c,transparent 24%,transparent 38%,#0d0d0dd9 78%,#0d0d0d)}
-.hero>div,.hero>header{position:relative;z-index:1}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(20px,4.5vw)}
-.brand{font-weight:900;font-size:20px;text-decoration:none}
-header nav{display:flex;gap:26px;font-weight:700;font-size:16px}header nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}header nav a:hover{border-color:var(--red)}
-.hero .big{align-self:end;width:100%;padding-bottom:26px}
-h1{font-size:clamp(46px,10.2vw,158px);letter-spacing:-.03em;line-height:.98}
-.count{background:var(--red);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 26px;align-items:center;padding:16px max(20px,4.5vw)}
-.count .num{font-size:clamp(44px,6vw,84px);line-height:.9;min-width:2em}
-.count p{font-size:16px;line-height:1.5}
-.btn{display:inline-block;background:#fff;color:#0d0d0d;font-weight:900;text-decoration:none;padding:14px 22px;white-space:nowrap}
-.btn:hover{background:#0d0d0d;color:#fff}
-/* 產線：原生橫向捲動 */
-.line{padding-top:clamp(70px,9vw,140px)}
-.line .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
-.arrows{display:flex;gap:8px}.arrows button{width:56px;height:56px;border:2px solid #fff;background:none;font-size:24px;line-height:1}.arrows button:hover{background:var(--red);border-color:var(--red)}
-.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;position:relative}.reel::-webkit-scrollbar{display:none}
-.reel article{flex:0 0 min(88vw,1180px);scroll-snap-align:start;position:relative;height:min(66svh,620px);overflow:hidden}
-.reel img{width:100%;height:100%;object-fit:cover}
-.reel article:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d)}
-.reel .t{position:absolute;z-index:1;left:clamp(20px,3vw,44px);right:20px;bottom:clamp(20px,3vw,40px);max-width:32em}
-.reel h3{font-size:clamp(52px,9vw,132px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:10px}
-.seam{display:block;width:100%;height:44px;background:var(--k)}
-/* 年表 */
-.years{background:var(--red);padding-block:clamp(70px,9vw,140px)}
-.years ol{list-style:none;margin:40px 0 0;padding:0}
-.years li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 40px;align-items:center;border-top:3px solid #0d0d0d;padding:14px 0 18px}
-.years .num{font-size:clamp(76px,15vw,220px);line-height:.8;letter-spacing:-.02em;padding:.08em 0}
-.years h3{font-size:clamp(21px,2.4vw,32px);font-weight:900;line-height:1.3}.years p{font-size:17px;max-width:34em}
-.scale{background:#fff;color:#0d0d0d;padding-block:clamp(70px,9vw,140px)}
-.scale .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;margin-bottom:36px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;background:#0d0d0d;color:#fff}
-.facts div{padding:30px max(20px,2.4vw);border-left:1px solid #444}.facts div:first-child{border:0}.facts .num{display:block;font-size:clamp(50px,6.4vw,96px);line-height:.95}
-.end{position:relative;padding-block:clamp(90px,12vw,190px);background:#0d0d0d url(../img/room.jpg) center 30%/cover}
-.end:before{content:"";position:absolute;inset:0;background:#0d0d0dc4}.end .w{position:relative;display:grid;gap:26px;justify-items:start}
-footer{font-size:14px;padding:24px 0 44px;color:#ddd}
-@media(max-width:760px){header nav a:not(:last-child){display:none}.count{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}.count .btn{grid-column:1/-1;text-align:center}.count p{font-size:15px}.arrows{display:none}.years li{grid-template-columns:minmax(0,1fr)}.years .num{font-size:33vw}.scale .top{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(odd){border-left:0}.facts div:nth-child(n+3){border-top:1px solid #444}.hero>img{object-position:54% 50%}}
-</style>
+<title>宇儷國際設計｜台灣成衣製造，品牌驗廠與國防部交貨實績（概念提案 B）</title>
+<meta name="description" content="宇儷國際設計：1996 年成立於台北，年產能 70 萬件以上，100% 台灣製造。通過 New Balance、ASICS、Reebok 驗廠。網站概念提案 B，非官方網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="b.css">
 </head>
-<body>
+<body id="top">
 <div class="concept"><span>概念提案，非<span class="long">宇儷國際設計</span>官方網站</span><nav aria-label="切換版本"><a href="../">總覽</a><a href="../a/">A 版</a><a href="../b/" aria-current=page>B 版</a><a href="../c/">C 版</a></nav></div>
-<main>
-<div class="hero"><img src="../img/press.jpg" srcset="../img/press-s.jpg 960w,../img/press.jpg 1920w" sizes="(max-aspect-ratio:1/1) 180vh,100vw" alt="纏著紅布的蒸氣熨斗壓在印好圖案的黑色上衣上" fetchpriority="high">
-<header><a class="brand" href="#">宇儷國際設計</a><nav><a href="#line">產線</a><a href="#years">做過的案子</a><a href="#tender">標案工具</a><a href="#contact">聯絡</a></nav></header>
-<div class="big w"><h1>在台灣，<br>把衣服做完。</h1></div>
-<div class="count"><span class="num" id="n">0.00</span><p>你打開這一頁之後，宇儷大約做好的件數。<br>用官網公布的年產能 70 萬件平均換算，不是即時產線資料。</p><a class="btn" href="#tender">拆解一份標案</a></div></div>
-
-<section class="line" id="line"><div class="w hd"><h2>一件衣服，走四站</h2><div class="arrows"><button type="button" aria-label="上一站">←</button><button type="button" aria-label="下一站">→</button></div></div>
-<div class="reel" tabindex="0" aria-label="四道工序，可左右捲動">
-<article><img src="../img/cut.jpg" alt="電動圓刀裁切疊好的白布"><div class="t"><h3>裁</h3><p>精準裁切大量版型布塊，提高布料使用率，降低成本。</p></div></article>
-<article><img src="../img/print.jpg" alt="刮刀在網版上推過紅色油墨" loading="lazy"><div class="t"><h3>印</h3><p>傳統網版、數位直噴、數位昇華，以及各式印花素材。</p></div></article>
-<article><img src="../img/sew.jpg" alt="作業員在縫紉機前車縫黑色布料" loading="lazy"><div class="t"><h3>車</h3><p>專業技術人員指導，並在現場監控車縫品質。</p></div></article>
-<article><img src="../img/press.jpg" alt="蒸氣熨斗整燙印好的上衣" loading="lazy"><div class="t"><h3>燙</h3><p>整燙後，依客戶指定的方式包裝。</p></div></article>
+<a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="brand" href="#top" aria-label="宇儷國際設計 Yeuli International Design">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#d0181c"/><path d="M9 9.5h26" stroke="#fff" stroke-width="2" stroke-dasharray="4 2.6" fill="none"/><path d="M12 16l10 12.5L32 16M22 28.5V37" stroke="#fff" stroke-width="5" fill="none"/></svg>
+      <span class="bn"><b>宇儷國際設計</b><i>YEULI INTERNATIONAL DESIGN</i></span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#record"><span class="zh">實績</span><span class="en">Track record</span></a>
+      <a href="#brands"><span class="zh">合作品牌</span><span class="en">Brands</span></a>
+      <a href="#products"><span class="zh">產品</span><span class="en">Products</span></a>
+      <a href="#process"><span class="zh">製程</span><span class="en">Process</span></a>
+      <a href="#capability"><span class="zh">能力</span><span class="en">Capabilities</span></a>
+      <a href="#history"><span class="zh">沿革</span><span class="en">History</span></a>
+      <a href="#spec-check"><span class="zh">規格對照</span><span class="en">Spec check</span></a>
+    </nav>
+    <div class="hd-act">
+      <button type="button" class="lang" data-lang aria-label="Switch to English"><span class="zh">EN</span><span class="en">中文</span></button>
+      <a class="btn sm" href="#enquiry"><span class="zh"><span class="lg">立即</span>詢價</span><span class="en"><span class="lg">Request a quote</span><span class="qs">Quote</span></span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="開啟選單"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="手機導覽">
+    <a href="#record"><span class="num">01</span><span class="zh">實績</span><span class="en">Track record</span></a>
+    <a href="#brands"><span class="num">02</span><span class="zh">合作品牌</span><span class="en">Brands</span></a>
+    <a href="#products"><span class="num">03</span><span class="zh">產品</span><span class="en">Products</span></a>
+    <a href="#process"><span class="num">04</span><span class="zh">製程</span><span class="en">Process</span></a>
+    <a href="#capability"><span class="num">05</span><span class="zh">能力</span><span class="en">Capabilities</span></a>
+    <a href="#history"><span class="num">06</span><span class="zh">沿革</span><span class="en">History</span></a>
+    <a href="#spec-check"><span class="num">07</span><span class="zh">規格對照</span><span class="en">Spec check</span></a>
+  </nav>
+  <div class="menu-ft">
+    <a class="btn" href="#enquiry"><span class="zh">立即詢價</span><span class="en">Request a quote</span></a>
+    <button type="button" class="btn line" data-lang><span class="zh">English</span><span class="en">中文</span></button>
+    <p><span class="zh">103 台北市大同區萬全街 23 號</span><span class="en">No. 23, Wanquan St., Datong Dist., Taipei 103, Taiwan</span></p>
+  </div>
 </div>
-<svg class="seam" id="seam" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#e11d1d" stroke-width="4" stroke-dasharray="22 12" stroke-linecap="round"/></svg></section>
 
-<section class="years" id="years"><div class="w"><h2>驗過廠，<br>也交過軍方的貨</h2><ol>
-<li><span class="num">2010</span><div><h3>New Balance 驗廠通過</h3><p>從 2002 年開始生產，八年後通過認證。</p></div>
-<li><span class="num">2013</span><div><h3>ASICS 驗廠通過</h3><p>指定為台灣製造供應商。</p></div>
-<li><span class="num">2020</span><div><h3>國防部五件式運動服</h3><p>6 月通過評選並完成交貨。</p></div>
-<li><span class="num">2022</span><div><h3>國防部防寒夾克</h3><p>5 月得標，完成生產與交貨。</p></div>
-<li><span class="num">2026</span><div><h3>Reebok 驗廠通過</h3><p>8 月通過，指定為台灣製造供應商。</p></div>
-</ol><p style="margin-top:26px;font-size:15px">年份與內容取自 yeuli.com 的公司沿革。</p></div></section>
+<main id="main">
+<!-- 第一屏 -->
+<section class="hero" aria-labelledby="h1">
+  <picture class="hero-ph"><source media="(max-width:760px)" srcset="../img/b-hero-m.jpg"><img src="../img/press.jpg" alt="工廠現場：纏著紅布握把的蒸氣熨斗，正在整燙印好圖案的黑色上衣" fetchpriority="high" width="1920" height="1080"></picture>
+  <div class="w hero-main">
+    <p class="eyebrow"><span class="zh">成衣製造・1996 年成立於台北</span><span class="en">Garment manufacturer · Taipei · Since 1996</span></p>
+    <h1 id="h1"><span class="zh">在台灣，<br>把衣服做完。</span><span class="en">Made in Taiwan,<br>start to finish.</span></h1>
+    <p class="hero-sub"><span class="zh">裁剪、印花、車縫、整燙包裝，四道工序 100% 台灣製造。<br class="br-d">小量客製或大量代工，都歡迎詢價。</span><span class="en">Cutting, printing, sewing, pressing and packing: four stages, 100% made in Taiwan. Small custom runs and volume OEM orders are both welcome.</span></p>
+    <div class="cta">
+      <a class="btn" href="#enquiry"><span class="zh">立即詢價</span><span class="en">Request a quote</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn line" href="#spec-check"><span class="zh">貼上規格，先對照</span><span class="en">Check your spec</span></a>
+    </div>
+  </div>
+  <div class="proof">
+    <div class="w proof-in">
+      <div class="pg pg-a">
+        <p class="pl"><span class="zh">品牌驗廠通過</span><span class="en">Brand factory audits passed</span></p>
+        <ul>
+          <li><b class="num">2010</b><span>New Balance</span></li>
+          <li><b class="num">2013</b><span>ASICS</span></li>
+          <li><b class="num">2026</b><span>Reebok</span></li>
+        </ul>
+      </div>
+      <div class="pg pg-b">
+        <p class="pl"><span class="zh">產能與產地</span><span class="en">Capacity and origin</span></p>
+        <ul>
+          <li><b class="num"><span class="zh">70<i>萬件+</i></span><span class="en">700K+</span></b><span><span class="zh">年產能</span><span class="en">pieces a year</span></span></li>
+          <li><b class="num">100<i class="pc">%</i></b><span><span class="zh">台灣製造</span><span class="en">made in Taiwan</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="facts"><div><span class="num">1996</span>在台北市大同區成立</div><div><span class="num">70 萬</span>件，官網公布的年產能</div><div><span class="num">2005</span>設立五股廠</div><div><span class="num">4</span>道工序：裁剪、印花、車縫、整燙包裝</div></div>
+<!-- 實績 -->
+<section class="sec paper" id="record" aria-labelledby="h-record">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>01</b><span class="zh">實績</span><span class="en">Track record</span></p>
+      <h2 id="h-record"><span class="zh">三家國際品牌驗廠，<br>兩次國防部交貨。</span><span class="en">Three brand audits. Two defence deliveries.</span></h2></div>
+      <div class="lead"><p><span class="zh">2010 年起陸續通過 New Balance、ASICS、Reebok 驗廠，其中兩家指定我們為台灣製造供應商。2020 與 2022 年，完成國防部兩件採購案的交貨。</span><span class="en">Since 2010 we have passed factory audits by New Balance, ASICS and Reebok, two of which named us a designated Made-in-Taiwan supplier. In 2020 and 2022 we delivered two procurement contracts for the Ministry of National Defense.</span></p>
+      <a class="tlink" href="#spec-check"><span class="zh">用你的規格對照這些實績</span><span class="en">Check these against your spec</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+    </div>
+    <div class="rec">
+      <div class="rec-a rv">
+        <h3 class="gh"><span class="zh">品牌驗廠</span><span class="en">Brand factory audits</span><em><span class="zh">3 家通過</span><span class="en">3 passed</span></em></h3>
+        <ol class="audits">
+          <li><span class="num y">2010</span><h4>New Balance</h4><p><span class="zh"><span class="ph">2002 年起生產，</span><span class="ph">2010 年通過驗廠。</span></span><span class="en">In production since 2002. Factory audit passed in 2010.</span></p></li>
+          <li><span class="num y">2013</span><h4>ASICS</h4><p><span class="zh"><span class="ph">12 月通過驗廠，</span><span class="ph">指定為</span><span class="ph">台灣製造供應商。</span></span><span class="en">Audit passed in December. Designated Made-in-Taiwan supplier.</span></p></li>
+          <li><span class="num y">2026</span><h4>Reebok</h4><p><span class="zh"><span class="ph">8 月通過驗廠，</span><span class="ph">指定為</span><span class="ph">台灣製造供應商。</span></span><span class="en">Audit passed in August. Designated Made-in-Taiwan supplier.</span></p></li>
+        </ol>
+      </div>
+      <div class="rec-b rv">
+        <h3 class="gh"><span class="zh">國防部交貨</span><span class="en">Ministry of National Defense</span><em><span class="zh">2 案完成</span><span class="en">2 delivered</span></em></h3>
+        <ol class="mnd">
+          <li><span class="num y">2020<i>.06</i></span><div><h4><span class="zh">五件式運動服</span><span class="en">Five-piece sportswear set</span></h4><p><span class="zh">完成交貨。</span><span class="en">Delivered in full.</span></p></div></li>
+          <li><span class="num y">2022<i>.05</i></span><div><h4><span class="zh">防寒夾克</span><span class="en">Cold-weather jacket</span></h4><p><span class="zh"><span class="ph">得標，</span><span class="ph">並完成生產與交貨。</span></span><span class="en">Contract awarded, produced and delivered.</span></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="scale" id="tender"><div class="w"><div class="top"><h2>標案條款，<br>先拆成要做的事</h2><p>規格書條款多，漏看一條就可能被退件。把條款貼進來，工具會抓出數量、交期、檢驗標準和罰則，算出每天要做幾件，再對照宇儷已經有的紀錄。</p></div><div class="tool" data-tool="tender"></div></div></section>
+<!-- 數字 -->
+<section class="figs dark" aria-label="公司數字">
+  <div class="w">
+    <dl>
+      <div class="rv"><dt class="num"><span class="zh">70<i>萬+</i></span><span class="en">700K+</span></dt><dd><span class="zh">年產能 70 萬件以上</span><span class="en">pieces of annual capacity</span></dd></div>
+      <div class="rv"><dt class="num">100<i>%</i></dt><dd><span class="zh">台灣製造</span><span class="en">made in Taiwan</span></dd></div>
+      <div class="rv"><dt class="num">1996</dt><dd><span class="zh">成立於台北市大同區</span><span class="en">founded in Datong, Taipei</span></dd></div>
+      <div class="rv"><dt class="num">2005</dt><dd><span class="zh">設立五股廠</span><span class="en">Wugu factory opened</span></dd></div>
+    </dl>
+  </div>
+</section>
 
-<section class="end" id="contact"><div class="w"><h2>大量代工，<br>到官網詢問。</h2><p>103 台北市大同區萬全街 23 號</p><a class="btn" href="https://yeuli.com/#contact">到官方網站詢問</a></div></section>
+<!-- 品牌牆 -->
+<section class="sec" id="brands" aria-labelledby="h-brands">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>02</b><span class="zh">合作品牌</span><span class="en">Brands</span></p>
+      <h2 id="h-brands"><span class="zh">21 個合作品牌</span><span class="en">21 brands we have worked with</span></h2></div>
+      <p class="lead"><span class="zh">2002 年開始生產 New Balance 與 FILA，2005 年承接 Jeep，2006 年承接 Converse。運動、休閒到流行服飾品牌，都有合作紀錄。</span><span class="en">Production for New Balance and FILA began in 2002, Jeep followed in 2005 and Converse in 2006. Our partners range from sports and casual labels to fashion brands.</span></p>
+    </div>
+    <ul class="wall rv" aria-label="合作品牌">
+      <li class="big">ASICS</li><li class="big">Converse</li><li class="big">FILA</li><li class="big">Jeep</li>
+      <li>K-Swiss</li><li>Le Coq Sportif</li><li>PONY</li><li>Lotto</li><li>Nautica</li><li>MLB</li>
+      <li>Playboy</li><li>New Man</li><li>Bull Brand</li><li>Basset Hound</li><li>Big John</li><li>Bobson</li>
+      <li>Lee</li><li>ELLE</li><li>Betty Boop</li><li class="tc">地藏小王</li><li>H:</li>
+      <li class="you"><a href="#enquiry"><span class="zh">下一個，<br>是你的品牌</span><span class="en">Next:<br>your brand</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 產品 -->
+<section class="sec paper" id="products" aria-labelledby="h-products">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>03</b><span class="zh">產品</span><span class="en">Products</span></p>
+      <h2 id="h-products"><span class="zh">四類產品</span><span class="en">Four product lines</span></h2></div>
+      <p class="lead"><span class="zh">運動服、休閒服、POLO 衫、針織 T 恤。選一類直接帶入詢價單，品項會先幫你填好。</span><span class="en">Sportswear, casual wear, polo shirts and knit T-shirts. Pick a line to open the enquiry form with the garment type filled in.</span></p>
+    </div>
+    <ul class="prods">
+      <li class="rv"><a href="#enquiry" data-item="sport"><figure><img src="../img/p-sport-c.jpg" alt="海軍藍機能運動上衣，平放俯拍（示意圖）" loading="lazy" width="900" height="720"><figcaption><span class="zh">示意圖</span><span class="en">Illustrative image</span></figcaption></figure><div class="pt"><span class="num">01</span><h3><span class="zh">運動服</span><span class="en">Sportswear</span></h3><span class="go"><span class="zh">以此品項詢價</span><span class="en">Enquire</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div></a></li>
+      <li class="rv"><a href="#enquiry" data-item="casual"><figure><img src="../img/p-casual-c.jpg" alt="麻灰圓領大學 T，平放俯拍（示意圖）" loading="lazy" width="900" height="720"><figcaption><span class="zh">示意圖</span><span class="en">Illustrative image</span></figcaption></figure><div class="pt"><span class="num">02</span><h3><span class="zh">休閒服</span><span class="en">Casual wear</span></h3><span class="go"><span class="zh">以此品項詢價</span><span class="en">Enquire</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div></a></li>
+      <li class="rv"><a href="#enquiry" data-item="polo"><figure><img src="../img/p-polo-c.jpg" alt="白色 POLO 衫，平放俯拍（示意圖）" loading="lazy" width="900" height="720"><figcaption><span class="zh">示意圖</span><span class="en">Illustrative image</span></figcaption></figure><div class="pt"><span class="num">03</span><h3><span class="zh">POLO 衫</span><span class="en">Polo shirts</span></h3><span class="go"><span class="zh">以此品項詢價</span><span class="en">Enquire</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div></a></li>
+      <li class="rv"><a href="#enquiry" data-item="knit"><figure><img src="../img/p-knit-c.jpg" alt="黑色針織 T 恤，平放俯拍（示意圖）" loading="lazy" width="900" height="720"><figcaption><span class="zh">示意圖</span><span class="en">Illustrative image</span></figcaption></figure><div class="pt"><span class="num">04</span><h3><span class="zh">針織 T 恤</span><span class="en">Knit T-shirts</span></h3><span class="go"><span class="zh">以此品項詢價</span><span class="en">Enquire</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 製程 -->
+<section class="sec dark proc" id="process" aria-labelledby="h-process">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>04</b><span class="zh">製程</span><span class="en">Process</span></p>
+      <h2 id="h-process"><span class="zh">一件衣服，走四站</span><span class="en">Four stations, one garment</span></h2></div>
+      <p class="lead"><span class="zh"><span class="ph">裁剪、印花、車縫、整燙包裝。</span><span class="ph">四道工序 100% 在台灣完成。</span></span><span class="en">Cutting, printing, sewing, then pressing and packing. All four stages are completed in Taiwan.</span></p>
+    </div>
+  </div>
+  <ol class="stations" tabindex="0" aria-label="四道工序">
+    <li class="rv"><img src="../img/cut.jpg" alt="戴著金屬防割手套的作業員，以電動圓刀裁切疊好的白布" loading="lazy" style="object-position:30% 50%"><div class="st"><p class="sn"><span class="num">01</span><span class="zh">CUTTING</span><span class="en">裁剪</span></p><h3><span class="zh">裁</span><span class="en">Cutting</span></h3><p><span class="zh"><span class="ph">精準裁切大量版型布塊，</span><span class="ph">提高布料使用率、</span><span class="ph">降低成本。</span></span><span class="en">Pattern pieces are cut accurately in volume, raising fabric yield and lowering cost.</span></p></div></li>
+    <li class="rv"><img src="../img/print.jpg" alt="作業員以刮刀在網版上推過紅色油墨" loading="lazy" style="object-position:64% 50%"><div class="st"><p class="sn"><span class="num">02</span><span class="zh">PRINTING</span><span class="en">印花</span></p><h3><span class="zh">印</span><span class="en">Printing</span></h3><p><span class="zh"><span class="ph">傳統網版、</span><span class="ph">數位直噴、</span><span class="ph">數位昇華，</span><span class="ph">及各式印花素材。</span></span><span class="en">Screen printing, direct-to-garment, dye sublimation and a range of print materials.</span></p></div></li>
+    <li class="rv"><img src="../img/sew.jpg" alt="戴口罩的作業員在縫紉機前車縫黑色布料" loading="lazy" style="object-position:42% 50%"><div class="st"><p class="sn"><span class="num">03</span><span class="zh">SEWING</span><span class="en">車縫</span></p><h3><span class="zh">車</span><span class="en">Sewing</span></h3><p><span class="zh"><span class="ph">專業技術人員指導，</span><span class="ph">並監控現場車縫品質。</span></span><span class="en">Skilled technicians guide the line and monitor sewing quality on the floor.</span></p></div></li>
+    <li class="rv"><img src="../img/press-s.jpg" alt="蒸氣熨斗整燙印好圖案的黑色上衣" loading="lazy" style="object-position:57% 50%"><div class="st"><p class="sn"><span class="num">04</span><span class="zh">PRESSING &amp; PACKING</span><span class="en">整燙包裝</span></p><h3><span class="zh">燙</span><span class="en">Pressing</span></h3><p><span class="zh"><span class="ph">整燙後，</span><span class="ph">依客戶指定方式包裝。</span></span><span class="en">Garments are pressed, then packed to the customer's specification.</span></p></div></li>
+  </ol>
+</section>
+
+<!-- 能力 -->
+<section class="sec" id="capability" aria-labelledby="h-cap">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>05</b><span class="zh">能力</span><span class="en">Capabilities</span></p>
+      <h2 id="h-cap"><span class="zh">三種印法，<br>小量到大量都接</span><span class="en">Three print methods, any order size</span></h2></div>
+      <p class="lead"><span class="zh"><span class="ph">印花工序提供傳統網版、</span><span class="ph">數位直噴與數位昇華，</span><span class="ph">可依圖稿、布料與數量選擇。</span></span><span class="en">Our print floor runs screen printing, direct-to-garment and dye sublimation. The method is chosen to suit your artwork, fabric and quantity.</span></p>
+    </div>
+    <ul class="methods">
+      <li class="rv">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><path d="M10 62h100M18 62l12-34h60l12 34" fill="none" stroke="#0b0b0c" stroke-width="2.5"/><path d="M34 34h52l8 22H26z" fill="#0b0b0c" fill-opacity=".07" stroke="#0b0b0c" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M52 12l22 44" stroke="#0b0b0c" stroke-width="2.5"/><path d="M66 58l16-8" stroke="#d0181c" stroke-width="7"/><path d="M30 56h34" stroke="#d0181c" stroke-width="5"/><path d="M10 72h100" stroke="#0b0b0c" stroke-width="2.5" stroke-dasharray="6 5"/></svg>
+        <p class="mn"><span class="num">A</span><span class="zh">SCREEN PRINTING</span><span class="en">傳統網版</span></p>
+        <h3><span class="zh">傳統網版</span><span class="en">Screen printing</span></h3>
+        <p><span class="zh"><span class="ph">每個顏色製作一張網版，</span><span class="ph">以刮刀把油墨推過網目，</span><span class="ph">印到布面。</span></span><span class="en">One screen per colour. A squeegee pushes ink through the mesh onto the fabric.</span></p>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 20h104" stroke="#0b0b0c" stroke-width="2.5"/><rect x="42" y="12" width="36" height="24" fill="#0b0b0c"/><path d="M50 36v6M60 36v6M70 36v6" stroke="#0b0b0c" stroke-width="2.5"/><path d="M50 47v5M60 47v5M70 47v5" stroke="#d0181c" stroke-width="3"/><path d="M14 62h92v12H14z" fill="none" stroke="#0b0b0c" stroke-width="2.5"/><path d="M26 62h30" stroke="#d0181c" stroke-width="5"/><path d="M56 62h50" stroke="#0b0b0c" stroke-width="1.5" stroke-dasharray="2 3"/></svg>
+        <p class="mn"><span class="num">B</span><span class="zh">DIRECT TO GARMENT</span><span class="en">數位直噴</span></p>
+        <h3><span class="zh">數位直噴</span><span class="en">Direct-to-garment</span></h3>
+        <p><span class="zh"><span class="ph">噴頭把墨水</span><span class="ph">直接噴印在衣服上，</span><span class="ph">不需製版。</span></span><span class="en">Print heads jet ink straight onto the garment. No screens are needed.</span></p>
+      </li>
+      <li class="rv">
+        <svg viewBox="0 0 120 84" aria-hidden="true"><rect x="14" y="10" width="92" height="14" fill="#0b0b0c"/><path d="M34 30c-4 5 4 7 0 12M60 30c-4 5 4 7 0 12M86 30c-4 5 4 7 0 12" fill="none" stroke="#d0181c" stroke-width="3"/><path d="M14 50h92" stroke="#0b0b0c" stroke-width="2.5"/><path d="M26 50h68" stroke="#d0181c" stroke-width="5"/><path d="M14 62h92v12H14z" fill="none" stroke="#0b0b0c" stroke-width="2.5"/><path d="M26 68h68" stroke="#d0181c" stroke-width="3" stroke-dasharray="3 3"/></svg>
+        <p class="mn"><span class="num">C</span><span class="zh">DYE SUBLIMATION</span><span class="en">數位昇華</span></p>
+        <h3><span class="zh">數位昇華</span><span class="en">Dye sublimation</span></h3>
+        <p><span class="zh"><span class="ph">圖案先印在轉印紙上，</span><span class="ph">再以高溫讓染料昇華</span><span class="ph">進入布料纖維。</span></span><span class="en">Artwork is printed on transfer paper, then heat turns the dye to gas and fixes it in the fibre.</span></p>
+      </li>
+    </ul>
+    <div class="range rv">
+      <div class="range-t">
+        <p class="eyebrow"><span class="zh">接單範圍</span><span class="en">Order range</span></p>
+        <h3><span class="zh">小量客製或大量代工，都歡迎。</span><span class="en">Small custom runs and volume OEM orders are both welcome.</span></h3>
+        <a class="btn" href="#enquiry"><span class="zh">告訴我們數量</span><span class="en">Tell us your quantity</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="range-g" aria-hidden="true">
+        <div class="ramp"></div>
+        <div class="ramp-l"><span><span class="zh">小量客製</span><span class="en">Small custom runs</span></span><span><span class="zh">大量代工・年產能 70 萬件以上</span><span class="en">Volume OEM · 700,000+ pieces a year</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 沿革 -->
+<section class="sec dark hist" id="history" aria-labelledby="h-history">
+  <div class="w">
+    <div class="sh rv">
+      <p class="eyebrow"><b>06</b><span class="zh">沿革</span><span class="en">History</span></p>
+      <h2 id="h-history"><span class="zh">1996 到 2026，三十年</span><span class="en">1996 to 2026: thirty years</span></h2>
+    </div>
+    <div class="tl">
+      <div class="rv">
+        <h3 class="gh"><span class="zh">成立與品牌代工</span><span class="en">Founding and brand production</span><em>1996–2006</em></h3>
+        <ol>
+          <li><span class="num">1996</span><p><span class="zh">在台北市大同區萬全街成立，前身為宇張公司。</span><span class="en">Founded on Wanquan Street in Datong District, Taipei, under the name 宇張.</span></p></li>
+          <li><span class="num">1999</span><p><span class="zh">更名為宇儷國際設計。</span><span class="en">Renamed Yeuli International Design.</span></p></li>
+          <li><span class="num">2002</span><p><span class="zh">開始生產 New Balance、FILA。</span><span class="en">Production begins for New Balance and FILA.</span></p></li>
+          <li><span class="num">2005</span><p><span class="zh">承接 Jeep，設立五股廠。</span><span class="en">Jeep production begins. Wugu factory opens.</span></p></li>
+          <li><span class="num">2006</span><p><span class="zh">承接 Converse。</span><span class="en">Converse production begins.</span></p></li>
+        </ol>
+      </div>
+      <div class="rv">
+        <h3 class="gh"><span class="zh">驗廠與國防部交貨</span><span class="en">Audits and defence deliveries</span><em>2010–2026</em></h3>
+        <ol>
+          <li><span class="num">2010</span><p><span class="zh">New Balance 驗廠通過。</span><span class="en">New Balance factory audit passed.</span></p></li>
+          <li><span class="num">2013<i>.12</i></span><p><span class="zh">ASICS 驗廠通過，指定為台灣製造供應商。</span><span class="en">ASICS factory audit passed. Designated Made-in-Taiwan supplier.</span></p></li>
+          <li class="hl"><span class="num">2020<i>.06</i></span><p><b><span class="zh">國防部五件式運動服</span><span class="en">Ministry of National Defense five-piece sportswear set</span></b><span class="zh">完成交貨。</span><span class="en">Delivered in full.</span></p></li>
+          <li class="hl"><span class="num">2022<i>.05</i></span><p><b><span class="zh">國防部防寒夾克</span><span class="en">Ministry of National Defense cold-weather jacket</span></b><span class="zh"><span class="ph">得標，</span><span class="ph">並完成生產與交貨。</span></span><span class="en">Contract awarded, produced and delivered.</span></p></li>
+          <li><span class="num">2026<i>.08</i></span><p><span class="zh">Reebok 驗廠通過，指定為台灣製造供應商。</span><span class="en">Reebok factory audit passed. Designated Made-in-Taiwan supplier.</span></p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 規格對照 -->
+<section class="sec paper" id="spec-check" aria-labelledby="h-spec">
+  <div class="w">
+    <div class="sh two rv">
+      <div><p class="eyebrow"><b>07</b><span class="zh">規格對照</span><span class="en">Spec check</span></p>
+      <h2 id="h-spec"><span class="zh">貼上你的規格，<br>先看我們對得上哪些</span><span class="en">Paste your spec. See where we match.</span></h2></div>
+      <p class="lead"><span class="zh">把採購規格或需求文字貼進來，馬上整理出四件事：我們讀到的需求、對應的工序與能力、相關實績、還需要補的資料。看完可以一鍵帶入詢價單。</span><span class="en">Paste your purchasing spec or requirements and get four things at once: what we read, the matching processes and capabilities, relevant track record, and what is still missing. One click carries the result into the enquiry form.</span></p>
+    </div>
+    <div id="spec" class="spec"></div>
+  </div>
+</section>
+
+<!-- 詢價 -->
+<section class="enq dark" id="enquiry" aria-labelledby="h-enq">
+  <div class="enq-band">
+    <img src="../img/sew.jpg" alt="產線現場：作業員在縫紉機前車縫，前方是整疊待車的黑色裁片" loading="lazy" width="1076" height="720">
+    <div class="w">
+      <p class="eyebrow"><b>08</b><span class="zh">詢價</span><span class="en">Enquiry</span></p>
+      <h2 id="h-enq"><span class="zh">把規格交給我們</span><span class="en">Send us your spec</span></h2>
+      <p class="lead"><span class="zh">小量客製或大量代工，都歡迎。<br>告訴我們品項、數量與希望交期，業務會依你的規格回覆。</span><span class="en">Small custom runs and volume OEM orders are both welcome. Tell us the garment, quantity and target date, and our sales team will reply to your spec.</span></p>
+    </div>
+  </div>
+  <div class="w enq-in">
+    <div class="enq-t">
+      <h3 class="gh"><span class="zh">詢價時請準備</span><span class="en">What to include</span></h3>
+      <ol class="prep">
+        <li><span class="num">01</span><span class="zh">品項與數量</span><span class="en">Garment type and quantity</span></li>
+        <li><span class="num">02</span><span class="zh">布料、顏色與尺寸範圍</span><span class="en">Fabric, colours and size range</span></li>
+        <li><span class="num">03</span><span class="zh">印花方式、位置與圖稿</span><span class="en">Print method, placement and artwork</span></li>
+        <li><span class="num">04</span><span class="zh">希望交期與包裝方式</span><span class="en">Target delivery and packing</span></li>
+      </ol>
+      <dl class="contact">
+        <div><dt><span class="zh">公司地址</span><span class="en">Address</span></dt><dd><span class="zh">103 台北市大同區萬全街 23 號</span><span class="en">No. 23, Wanquan St., Datong Dist., Taipei 103, Taiwan</span></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/yeulidesign/" rel="noopener">@yeulidesign</a></dd></div>
+      </dl>
+      <p class="hint"><span class="zh">手邊已有規格書？先用<a href="#spec-check">規格對照</a>整理，再一鍵帶入表單。</span><span class="en">Already have a spec sheet? Run it through the <a href="#spec-check">spec check</a> and carry the result into this form.</span></p>
+    </div>
+    <div class="card">
+      <form id="form" novalidate>
+        <p class="carried" id="carried" hidden></p>
+        <div class="errsum" id="errsum" role="alert" tabindex="-1" hidden></div>
+        <div class="fg">
+          <div class="f"><label for="f-company"><span class="zh">公司名稱</span><span class="en">Company</span><i aria-hidden="true">*</i></label><input id="f-company" name="company" autocomplete="organization" required aria-describedby="e-company"><p class="err" id="e-company"></p></div>
+          <div class="f"><label for="f-name"><span class="zh">聯絡人</span><span class="en">Contact person</span><i aria-hidden="true">*</i></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+          <div class="f"><label for="f-email">Email<i aria-hidden="true">*</i></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email" placeholder="name@company.com"><p class="err" id="e-email"></p></div>
+          <div class="f"><label for="f-tel"><span class="zh">電話</span><span class="en">Phone</span><small><span class="zh">選填</span><span class="en">optional</span></small></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel"><p class="err" id="e-tel"></p></div>
+          <div class="f"><label for="f-item"><span class="zh">品項</span><span class="en">Garment type</span><i aria-hidden="true">*</i></label>
+            <select id="f-item" name="item" required aria-describedby="e-item">
+              <option value="" data-zh="請選擇" data-en="Select">請選擇</option>
+              <option value="sport" data-zh="運動服" data-en="Sportswear">運動服</option>
+              <option value="casual" data-zh="休閒服" data-en="Casual wear">休閒服</option>
+              <option value="polo" data-zh="POLO 衫" data-en="Polo shirts">POLO 衫</option>
+              <option value="knit" data-zh="針織 T 恤" data-en="Knit T-shirts">針織 T 恤</option>
+              <option value="other" data-zh="其他" data-en="Other">其他</option>
+            </select><p class="err" id="e-item"></p></div>
+          <div class="f"><label for="f-qty"><span class="zh">數量（件）</span><span class="en">Quantity (pcs)</span><i aria-hidden="true">*</i></label><input id="f-qty" name="qty" inputmode="numeric" required aria-describedby="e-qty" data-ph-zh="例：3,000" data-ph-en="e.g. 3,000"><p class="err" id="e-qty"></p></div>
+          <div class="f"><label for="f-due"><span class="zh">希望交期</span><span class="en">Target delivery</span><i aria-hidden="true">*</i></label><input id="f-due" name="due" required aria-describedby="e-due" data-ph-zh="例：2027/3/31，或「簽約後 90 天」" data-ph-en="e.g. 2027-03-31, or “90 days after PO”"><p class="err" id="e-due"></p></div>
+          <div class="f"><label for="f-print"><span class="zh">印花方式</span><span class="en">Print method</span><small><span class="zh">選填</span><span class="en">optional</span></small></label>
+            <select id="f-print" name="print">
+              <option value="" data-zh="尚未決定" data-en="Not decided">尚未決定</option>
+              <option value="screen" data-zh="傳統網版" data-en="Screen printing">傳統網版</option>
+              <option value="dtg" data-zh="數位直噴" data-en="Direct-to-garment">數位直噴</option>
+              <option value="sub" data-zh="數位昇華" data-en="Dye sublimation">數位昇華</option>
+              <option value="mix" data-zh="多種印法搭配" data-en="More than one method">多種印法搭配</option>
+              <option value="none" data-zh="不需印花" data-en="No print">不需印花</option>
+            </select></div>
+          <div class="f full"><label for="f-msg"><span class="zh">需求說明</span><span class="en">Requirements</span><i aria-hidden="true">*</i></label><textarea id="f-msg" name="msg" rows="6" required aria-describedby="e-msg" data-ph-zh="布料、顏色、尺寸範圍、印花位置、包裝與檢驗要求等。" data-ph-en="Fabric, colours, size range, print placement, packing and testing requirements."></textarea><p class="err" id="e-msg"></p></div>
+          <div class="f full file"><span class="fl" id="l-file"><span class="zh">附檔</span><span class="en">Attachment</span><small><span class="zh">選填・圖稿、規格書或尺寸表</span><span class="en">optional · artwork, spec sheet or size chart</span></small></span>
+            <div class="fr"><label class="btn line sm" for="f-file"><span class="zh">選擇檔案</span><span class="en">Choose file</span></label><input id="f-file" name="file" type="file" class="vh" aria-labelledby="l-file"><output id="f-fname" for="f-file"><span class="zh">尚未選擇檔案</span><span class="en">No file chosen</span></output></div></div>
+        </div>
+        <div class="sub">
+          <button type="submit" class="btn"><span class="zh">送出詢價</span><span class="en">Send enquiry</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          <p class="demo"><span class="zh">概念示範：資料不會送出，也不會被儲存。附檔只顯示檔名，不會上傳。</span><span class="en">Concept demo: nothing is sent or stored. Attachments show the file name only and are not uploaded.</span></p>
+        </div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1" aria-live="polite">
+        <svg class="ok" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0b0b0c"/><path d="M13 25l8 8 15-17" fill="none" stroke="#fff" stroke-width="4"/></svg>
+        <h3><span class="zh">詢價單已填寫完成</span><span class="en">Your enquiry is complete</span></h3>
+        <p class="demo"><span class="zh">概念示範：以下資料沒有送出，也沒有被儲存。</span><span class="en">Concept demo: the details below were not sent or stored.</span></p>
+        <dl id="sum"></dl>
+        <div class="sub"><button type="button" class="btn" id="edit"><span class="zh">修改內容</span><span class="en">Edit details</span></button><button type="button" class="btn line" id="reset"><span class="zh">清空重填</span><span class="en">Start over</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="w">這是網站重新設計的概念提案，不是宇儷國際設計有限公司的官方網站。照片取自 yeuli.com，版權屬原公司。公司不會透過任何管道對外募集投資金額，可疑訊息請撥 165。</div></footer>
-<script src="../parse.js"></script>
-<script src="../art.js"></script>
-<script src="../tools.js"></script>
-<script>
-{
-const n=document.getElementById('n'),t0=Date.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const rate=700000/365/86400; // 件/秒
-const tick=()=>n.textContent=((Date.now()-t0)/1000*rate).toFixed(2);tick();setInterval(tick,still?5000:500);
-const reel=document.querySelector('.reel'),go=d=>reel.scrollBy({left:d*reel.firstElementChild.offsetWidth,behavior:still?'auto':'smooth'});
-const[a,b]=document.querySelectorAll('.arrows button');a.onclick=()=>go(-1);b.onclick=()=>go(1);
-reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
-// 縫線跟著橫向捲動往前車
-const s=document.getElementById('seam'),p=s.firstElementChild;
-const draw=()=>{const w=s.clientWidth;s.setAttribute('viewBox',`0 0 ${w} 44`);const k=reel.scrollLeft/(reel.scrollWidth-reel.clientWidth||1);p.setAttribute('d',`M0 22H${Math.max(60,w*(.25+.75*k))}`)};
-reel.addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
-}
-</script>
+
+<footer class="ft dark">
+  <div class="w">
+    <div class="ft-top">
+      <div>
+        <a class="brand" href="#top" aria-label="宇儷國際設計 Yeuli International Design">
+          <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#d0181c"/><path d="M9 9.5h26" stroke="#fff" stroke-width="2" stroke-dasharray="4 2.6" fill="none"/><path d="M12 16l10 12.5L32 16M22 28.5V37" stroke="#fff" stroke-width="5" fill="none"/></svg>
+          <span class="bn"><b>宇儷國際設計</b><i>YEULI INTERNATIONAL DESIGN</i></span>
+        </a>
+        <p class="est num">EST. 1996 · TAIPEI</p>
+      </div>
+      <div><h3><span class="zh">聯絡</span><span class="en">Contact</span></h3>
+        <p><span class="zh">宇儷國際設計有限公司<br>103 台北市大同區萬全街 23 號</span><span class="en">Yeuli International Design Co., Ltd.<br>No. 23, Wanquan St., Datong Dist.,<br>Taipei 103, Taiwan</span></p>
+        <p><a href="https://www.instagram.com/yeulidesign/" rel="noopener">Instagram @yeulidesign</a></p>
+      </div>
+      <nav aria-label="頁尾導覽"><h3><span class="zh">網站導覽</span><span class="en">Sitemap</span></h3>
+        <ul>
+          <li><a href="#record"><span class="zh">實績</span><span class="en">Track record</span></a></li>
+          <li><a href="#brands"><span class="zh">合作品牌</span><span class="en">Brands</span></a></li>
+          <li><a href="#products"><span class="zh">產品</span><span class="en">Products</span></a></li>
+          <li><a href="#process"><span class="zh">製程</span><span class="en">Process</span></a></li>
+          <li><a href="#capability"><span class="zh">能力</span><span class="en">Capabilities</span></a></li>
+          <li><a href="#history"><span class="zh">沿革</span><span class="en">History</span></a></li>
+          <li><a href="#spec-check"><span class="zh">規格對照</span><span class="en">Spec check</span></a></li>
+          <li><a href="#enquiry"><span class="zh">詢價</span><span class="en">Enquiry</span></a></li>
+        </ul>
+      </nav>
+      <div><h3><span class="zh">開始合作</span><span class="en">Work with us</span></h3>
+        <a class="btn" href="#enquiry"><span class="zh">立即詢價</span><span class="en">Request a quote</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <button type="button" class="ft-lang" data-lang><span class="zh">English</span><span class="en">中文</span></button>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <p><span class="zh">本公司不會透過任何管道對外募集投資金額，可疑訊息請撥 165 反詐騙專線。</span><span class="en">We never solicit investment through any channel. If you receive a suspicious message, call Taiwan's 165 anti-fraud hotline.</span></p>
+      <p><span class="zh">本頁為網站設計概念提案，非宇儷國際設計有限公司官方網站。現場照片取自 yeuli.com，版權屬該公司；產品圖為示意圖。品牌名稱為各所有人之商標。</span><span class="en">This page is a website design concept, not the official site of Yeuli International Design Co., Ltd. Factory photographs are from yeuli.com and remain the company's copyright. Product images are illustrative. Brand names are trademarks of their respective owners.</span></p>
+    </div>
+  </div>
+</footer>
+<script src="parse.js"></script>
+<script src="art.js"></script>
+<script src="tools.js"></script>
+<script src="site.js"></script>
 </body></html>

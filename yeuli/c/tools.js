@@ -102,12 +102,12 @@ const lc = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 function printCheck(el) {
   const o = { cm: 28, qty: 200, poly: true, fabric: '#1c1c1e' }, st = { art: 0, name: '', file: '', a: null, on: [], err: false };
   const $ = s => el.querySelector(s);
-  const input = () => { const j = st.a, mm = j.thinPx / j.W * o.cm * 10, photo = j.tone > .22 || j.plates.length >= 10; return { colors: j.plates.length, whites: j.plates.filter(p => Math.min(...p.rgb) > 232).length, photo, thinMm: mm, dpi: j.vector ? Infinity : j.natW / (o.cm / 2.54), cover: j.cover, hasBg: j.bg }; };
+  const input = () => { const j = st.a, mm = j.thinPx / j.W * o.cm * 10, photo = j.tone > .22 || j.plates.length >= 10; return { colors: j.plates.length, whites: j.plates.filter(p => YP.isWhiteInk(p.rgb)).length, photo, thinMm: mm, dpi: j.vector ? Infinity : j.natW / (o.cm / 2.54), cover: j.cover, hasBg: j.bg }; };
   const artName = () => st.file || T(ART[st.art].name.zh, ART[st.art].name.en);
   const paint = () => st.a && tee($('.pc-tee'), o.fabric, plateCanvas(st.a, st.on), o.cm, st.a.H / st.a.W);
 
   function build() {
-    el.innerHTML = `<div class="pc-in"><div class="pc-stick">
+    el.innerHTML = `<div class="pc-in"><div class="pc-ctl"><div class="pc-stick">
 <h3 class="pc-step"><b>1</b>${T('選一張示範圖，或上傳自己的圖', 'Pick a sample or upload your artwork')}</h3>
 <div class="pc-arts" role="group" aria-label="${T('示範圖', 'Sample artwork')}">${ART.map((a, i) => `<button type="button" data-a="${i}" aria-pressed="${!st.file && st.art === i}"><svg viewBox="0 0 600 600" aria-hidden="true">${a.svg.replace(/id="(\w+)"/g, `id="$1t${i}"`).replace(/url\(#(\w+)\)/g, `url(#$1t${i})`)}</svg><span>${T(a.name.zh, a.name.en)}</span></button>`).join('')}</div>
 <div class="pc-up"><button type="button" class="btn line pc-upbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V3M5.5 7.5L10 3l4.5 4.5M3 17h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${T('上傳圖檔', 'Upload a file')}</button><span class="pc-hint">${T('PNG、JPG、SVG。圖片只在瀏覽器內分析，不會上傳。', 'PNG, JPG or SVG. Analysed in your browser; nothing is uploaded.')}</span><input type="file" id="pc-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
@@ -117,7 +117,12 @@ function printCheck(el) {
 <div class="pc-two"><label class="pc-f" for="pc-qty"><span>${T('件數', 'Quantity')}</span><input type="number" id="pc-qty" min="1" max="1000000" value="${o.qty}" inputmode="numeric"></label>
 <label class="pc-f" for="pc-mat"><span>${T('布料', 'Fabric')}</span><select id="pc-mat"><option value="p"${o.poly ? ' selected' : ''}>${T('聚酯纖維（排汗布）', 'Polyester')}</option><option value="c"${o.poly ? '' : ' selected'}>${T('棉或棉混紡', 'Cotton or cotton blend')}</option></select></label></div>
 <div class="pc-f"><span id="pc-fl">${T('布料顏色', 'Fabric colour')}</span><div class="pc-fab" role="group" aria-labelledby="pc-fl">${FAB.map(f => `<button type="button" data-f="${f[0]}" aria-pressed="${f[0] === o.fabric}"><i style="background:${f[0]}"></i>${T(f[1], f[2])}</button>`).join('')}</div></div>
-</div></div><div class="pc-out" aria-live="polite"></div>`;
+</div></div>
+<div class="pc-basis"><h3>${T('判讀依據', 'How the reading is made')}<small>${T('一般經驗值', 'general rules of thumb')}</small></h3>
+<dl><div><dt>50 ${T('件', 'pcs')}</dt><dd>${T('少於 50 件，網版每件分攤的製版成本偏高。', 'Below 50 pieces, the screen set-up cost per piece runs high.')}</dd></div>
+<div><dt>0.5 mm</dt><dd>${T('筆畫細於 0.5 公釐，印在布上容易斷。', 'Strokes finer than 0.5 mm can break up on fabric.')}</dd></div>
+<div><dt>150 dpi</dt><dd>${T('低於 150 dpi，印出來會模糊。', 'Below 150 dpi the print turns soft.')}</dd></div></dl></div>
+</div><div class="pc-out" aria-live="polite"></div>`;
     el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => pick(+b.dataset.a));
     $('.pc-upbtn').onclick = () => $('#pc-file').click();
     $('#pc-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); try { await use(u, /svg/.test(f.type)); st.file = f.name; st.err = false; } catch { st.err = true; } URL.revokeObjectURL(u); e.target.value = ''; marks(); draw(); };
@@ -143,7 +148,7 @@ function printCheck(el) {
   function draw() {
     const out = $('.pc-out'); $('.pc-cmv').textContent = o.cm + ' cm';
     if (st.err || !st.a) { out.innerHTML = `<div class="pc-err" role="alert"><h3>${T('這個檔案讀不出圖案', 'We could not read artwork from this file')}</h3><p>${T('請換成 PNG、JPG 或 SVG，或先點一張示範圖。', 'Try a PNG, JPG or SVG, or pick one of the samples.')}</p></div>`; return; }
-    const a = st.a, i = input(), j = YP.judgePrint(i, o);
+    const a = st.a, i = input(), j = YP.judgePrint(i, o), pl = YP.plateList(a.plates.map(p => p.rgb), j);
     $('.pc-cap').textContent = artName();
     const k1 = j.photo ? [T('全彩', 'Full colour'), T('偵測到漸層或連續色調', 'Gradient or continuous tone detected')] : [T(`${j.inks} 色`, `${j.inks} colour${j.inks === 1 ? '' : 's'}`), j.dark ? T('深色布另加 1 版白墊底', 'plus a white underbase on dark fabric') : j.white && i.whites && j.inks ? T('白色部分留布色', 'white areas left unprinted') : T('平塗主色', 'solid spot colours')];
     const k2 = i.dpi === Infinity ? [T('向量', 'Vector'), T('放大不會模糊', 'scales without blur')] : [N(i.dpi) + ' dpi', T(`印 ${o.cm} 公分寬時`, `at ${o.cm} cm wide`)];
@@ -151,16 +156,25 @@ function printCheck(el) {
     out.innerHTML = `<div class="pc-kpis">${[[T('顏色', 'Colours'), k1], [T('解析度', 'Resolution'), k2], [T('細節', 'Detail'), k3]].map(([h, k]) => `<div><span>${h}</span><b>${k[0]}</b><small>${k[1]}</small></div>`).join('')}</div>
 <h3 class="pc-h">${T('三種印法比較', 'The three methods compared')}<small>${T('依目前的布料、底色與件數', 'for the fabric, colour and quantity selected')}</small></h3>
 <ol class="pc-methods">${j.methods.map(m => `<li class="${m.status}"><div class="pc-mh"><b>${T(m.name.zh, m.name.en)}</b><span class="pc-tag">${T(...STATUS[m.status])}</span></div><div class="pc-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, m.score))}%"></i></div><p>${esc(isEn() ? m.why.map((w, k) => k ? lc(w.en) : w.en).join('; ') + '.' : m.why.map(w => w.zh).join('；') + '。')}</p></li>`).join('')}</ol>
-${j.photo ? '' : `<h3 class="pc-h">${T('分色版', 'Colour separations')}<small>${T('點一下可以開關', 'tap to switch a plate on or off')}</small></h3><div class="pc-plates">${a.plates.map((p, k) => `<button type="button" data-p="${k}" aria-pressed="${st.on.includes(p)}" aria-label="${T('色版', 'Plate')} ${k + 1} ${hexOf(p)}"><span></span><i style="background:${hexOf(p)}"></i><em>${hexOf(p).toUpperCase()}</em><small>${Math.max(1, Math.round(p.share * 100))}%</small></button>`).join('')}</div>`}
+${j.photo ? `<h3 class="pc-h">${T('分色版', 'Colour separations')}</h3><p class="pc-sep">${T('漸層或照片不拆成平塗色版：數位印法直接全彩輸出，傳統網版則要另做網點分色，版數依分色而定。', 'Gradients and photos are not split into flat spot plates. The digital methods print them in full colour; screen print needs a halftone separation, which sets the screen count.')}</p>` : `<h3 class="pc-h">${T('分色版', 'Colour separations')}<small>${pl.count ? T(`傳統網版共 ${pl.count} 版${pl.list.length > pl.count ? '（白色留布色，不計）' : ''}，`, `${pl.count} screen${pl.count === 1 ? '' : 's'} for screen print${pl.list.length > pl.count ? ' (white is left as fabric and not counted)' : ''}; `) : ''}${T('點色版可以開關', 'tap a plate to switch it on or off')}</small></h3><div class="pc-plates">${pl.list.map(q => { const p = a.plates[q.i]; return q.kind === 'base' ? `<div class="pc-plate base" data-base><span></span><i style="background:#f6f6f2"></i><em>${T('白墊底', 'Underbase')}</em><small>${T('最先印，墊在各色下面', 'printed first, under every colour')}</small></div>` : q.kind === 'fabric' ? `<div class="pc-plate leave" data-skip="${q.i}"><span></span><i style="background:${hexOf(p)}"></i><em>${hexOf(p).toUpperCase()}</em><small>${T('留布色，不製版', 'fabric shows, no screen')}</small></div>` : `<button type="button" class="pc-plate" data-p="${q.i}" aria-pressed="${st.on.includes(p)}" aria-label="${T('色版', 'Plate')} ${hexOf(p)}"><span></span><i style="background:${hexOf(p)}"></i><em>${hexOf(p).toUpperCase()}</em><small>${Math.max(1, Math.round(p.share * 100))}%</small></button>`; }).join('')}</div>`}
 <h3 class="pc-h">${T('送印前要處理', 'Before printing')}<small>${T('依首選印法：', 'for the best-fit method: ')}${T(j.best.name.zh, j.best.name.en)}</small></h3>
 ${j.prep.length ? `<ul class="pc-prep">${j.prep.map(p => `<li>${esc(T(p.zh, p.en))}</li>`).join('')}</ul>` : `<p class="pc-clear">${T('沒有發現需要修改的地方，可以進打樣。', 'Nothing needs changing. The artwork is ready for sampling.')}</p>`}
 <div class="pc-acts"><button type="button" class="btn spot pc-send">${T('帶入詢價單', 'Add to enquiry')}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="btn line pc-copy">${T('複製檢查結果', 'Copy the result')}</button></div>
-<p class="pc-note">${T('結果為自動初步判讀，採用一般經驗值（50 件、0.5 公釐、150 dpi），實際以打樣與業務確認為準。', 'This is an automatic first reading based on general rules of thumb (50 pcs, 0.5 mm, 150 dpi). Sampling and our sales team have the final word.')}</p>`;
+<p class="pc-note">${T('結果為自動初步判讀<span class="th">，採用一般經驗值（50 件、0.5 公釐、150 dpi）</span>，實際以打樣與業務確認為準。', 'This is an automatic first reading<span class="th"> based on general rules of thumb (50 pcs, 0.5 mm, 150 dpi)</span>. Sampling and our sales team have the final word.')}</p>`;
     el.querySelectorAll('[data-p]').forEach(b => { const p = a.plates[b.dataset.p]; b.firstElementChild.append(plateCanvas(a, [p], () => [16, 20, 19])); b.onclick = () => { st.on = st.on.includes(p) ? st.on.filter(q => q !== p) : [...st.on, p]; b.setAttribute('aria-pressed', st.on.includes(p)); paint(); }; });
+    el.querySelectorAll('[data-skip]').forEach(b => b.firstElementChild.append(plateCanvas(a, [a.plates[b.dataset.skip]], () => [16, 20, 19])));
+    el.querySelectorAll('[data-base]').forEach(b => b.firstElementChild.append(plateCanvas(a, a.plates, () => [246, 246, 242])));
     $('.pc-send').onclick = () => document.dispatchEvent(new CustomEvent('yl:enquiry', { detail: { method: j.best.id, qty: o.qty, note: summary(j, i), file: st.file || '', source: T('印花檢查', 'print check') } }));
     $('.pc-copy').onclick = async e => { const b = e.currentTarget, old = b.textContent, text = summary(j, i); try { await navigator.clipboard.writeText(text); b.textContent = T('已複製', 'Copied'); } catch { let t = el.querySelector('.pc-copybox'); if (!t) { t = document.createElement('textarea'); t.className = 'pc-copybox'; t.setAttribute('aria-label', T('請手動複製', 'Copy manually')); b.parentElement.after(t); } t.value = text; t.focus(); t.select(); b.textContent = T('請手動複製下方文字', 'Copy the text below'); } setTimeout(() => b.textContent = old, 2200); };
-    paint();
+    paint(); fit();
   }
+  // 兩欄等高：結果比左欄長得多時，左欄底部放「判讀依據」；差不多長時收起來（門檻改寫在結果最後一行），剩下的差距由預覽區吸收
+  function fit() {
+    el.classList.add('no-basis', 'measure');
+    const gap = $('.pc-out').offsetHeight - $('.pc-in').offsetHeight, two = getComputedStyle(el).gridTemplateColumns.split(' ').length > 1;
+    el.classList.remove('measure'); el.classList.toggle('no-basis', !two || gap < 110);
+  }
+  addEventListener('resize', () => st.a && !st.err && fit());
   async function use(src, vector) {
     const im = await load(src), nw = im.naturalWidth || 600, nh = im.naturalHeight || 600, first = analyse(im, nw); if (!first.inkN) throw 0;
     // 裁掉四周留白，印製寬度才是圖案本身的寬度

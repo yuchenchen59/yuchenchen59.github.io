@@ -51,13 +51,13 @@ const fields = [
   { id: 'email', zh: 'Email', en: 'Email', req: 1, test: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), bad: ['Email 格式不正確，例：name@company.com', 'Enter a valid email, e.g. name@company.com'] },
   { id: 'tel', zh: '電話', en: 'Phone', test: v => /^[+\d][\d\s\-()#]{5,}$/.test(v), bad: ['電話只能包含數字、空格與 + - ( ) #', 'Use digits, spaces and + - ( ) # only'] },
   { id: 'item', zh: '品項', en: 'Garment type', req: 1, pick: 1 },
-  { id: 'qty', zh: '數量', en: 'Quantity', req: 1, test: v => /^\d[\d,]*$/.test(v) && +v.replace(/,/g, '') > 0, bad: ['請填大於 0 的整數，例：3000', 'Enter a whole number above 0, e.g. 3000'] },
+  { id: 'qty', zh: '數量', en: 'Quantity', req: 1, test: v => /^\d[\d,]*(?:\s*[-–~～]\s*\d[\d,]*)?$/.test(v) && +v.replace(/,/g, '').split(/\s*[-–~～]\s*/)[0] > 0, bad: ['請填大於 0 的整數，例：3000；還沒確定可以填範圍，例：300-500', 'Enter a whole number above 0, e.g. 3000, or a range such as 300-500'] },
   { id: 'due', zh: '希望交期', en: 'Target delivery', req: 1 },
   { id: 'print', zh: '印花方式', en: 'Print method' },
   { id: 'msg', zh: '需求說明', en: 'Requirements', req: 1, test: v => v.length >= 10, bad: ['請至少寫 10 個字，說明布料、顏色或印花位置', 'Please write at least 10 characters about fabric, colours or print placement'] }
 ].map(f => ({ ...f, el: $('#f-' + f.id), err: $('#e-' + f.id) }));
 const fileIn = $('#f-file'), fname = $('#f-fname');
-let carried = false;
+let carried = false, blanks = [];
 
 function check(f) {
   const v = f.el.value.trim();
@@ -76,11 +76,14 @@ function errSummary() {
 }
 function note() {
   const n = $('#carried'); n.hidden = !carried;
-  n.textContent = L('已帶入規格對照的結果（標示底色的欄位）。請補上公司與聯絡資料，內容都可以再修改。', 'Your spec check result has been carried in (highlighted fields). Add your company and contact details; everything remains editable.');
+  const miss = blanks.map(id => fields.find(f => f.id === id)).map(f => L(f.zh, f.en.toLowerCase()));
+  n.textContent = L('已帶入規格對照的結果（標示底色的欄位）。', 'Your spec check result has been carried in (highlighted fields). ')
+    + (miss.length ? L(`${miss.join('、')}沒有讀到明確的值，已留空，請自行填寫。`, `We could not read a clear value for ${miss.join(', ')}, so ${miss.length > 1 ? 'those fields are' : 'that field is'} left blank for you to fill in. `) : '')
+    + L('請補上公司與聯絡資料，內容都可以再修改。', 'Add your company and contact details; everything remains editable.');
 }
 function summary() {
   const val = f => f.el.tagName === 'SELECT' ? (f.el.value || f.id === 'print' ? f.el.selectedOptions[0].textContent : '') : f.el.value.trim();
-  const rows = fields.map(f => [L(f.zh, f.en), f.id === 'qty' ? (+f.el.value.replace(/,/g, '')).toLocaleString('en-US') + L(' 件', ' pcs') : val(f)]);
+  const rows = fields.map(f => [L(f.zh, f.en), f.id === 'qty' ? f.el.value.trim().split(/\s*[-–~～]\s*/).map(x => (+x.replace(/,/g, '')).toLocaleString('en-US')).join('–') + L(' 件', ' pcs') : val(f)]);
   rows.push([L('附檔', 'Attachment'), fileIn.files[0] ? fileIn.files[0].name : '']);
   const dl = $('#sum'); dl.textContent = '';
   rows.forEach(([k, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v || L('未填', 'Not provided'); if (!v) dd.style.cssText = 'font-weight:400;color:#56554f'; d.append(dt, dd); dl.append(d); });
@@ -106,18 +109,21 @@ form.addEventListener('submit', e => {
 });
 $('#errsum').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); $(a.getAttribute('href')).focus(); } });
 $('#edit').onclick = () => { $('#done').hidden = true; form.hidden = false; $('#f-company').focus(); };
-$('#reset').onclick = () => { form.reset(); carried = false; note(); fileName(); fields.forEach(f => { f.el.removeAttribute('aria-invalid'); if (f.err) f.err.textContent = ''; f.el.closest('.f').classList.remove('filled'); }); errSummary(); $('#done').hidden = true; form.hidden = false; $('#f-company').focus(); };
+$('#reset').onclick = () => { form.reset(); carried = false; blanks = []; note(); fileName(); fields.forEach(f => { f.el.removeAttribute('aria-invalid'); if (f.err) f.err.textContent = ''; f.el.closest('.f').classList.remove('filled'); }); errSummary(); $('#done').hidden = true; form.hidden = false; $('#f-company').focus(); };
 
 const go = () => { $('#done').hidden = true; form.hidden = false; $('#enquiry').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
 /* 工具與產品卡用：把值填進表單 */
 window.YForm = {
-  fill(d) {
+  /* fromTool：從規格對照帶入。只填讀得準的欄位；上一次帶入、這一次讀不到的欄位要清掉，不能留舊值 */
+  fill(d, fromTool) {
     const map = { item: 'item', qty: 'qty', due: 'due', print: 'print', message: 'msg' };
     Object.entries(map).forEach(([k, id]) => {
-      if (d[k] == null || d[k] === '') return;
-      const f = fields.find(x => x.id === id); f.el.value = d[k]; f.el.closest('.f').classList.add('filled'); if (f.el.getAttribute('aria-invalid')) check(f);
+      const f = fields.find(x => x.id === id), box = f.el.closest('.f'), v = d[k] == null ? '' : String(d[k]);
+      if (!v) { if (fromTool && box.classList.contains('filled')) { f.el.value = ''; box.classList.remove('filled'); } return; }
+      f.el.value = v; box.classList.add('filled'); if (f.el.getAttribute('aria-invalid')) check(f);
     });
-    carried = !!d.message; note(); errSummary(); go();
+    if (fromTool) { carried = true; blanks = ['item', 'qty', 'due'].filter(id => !fields.find(x => x.id === id).el.value.trim()); }
+    note(); errSummary(); go();
     setTimeout(() => $('#f-company').focus({ preventScroll: true }), still ? 0 : 600);
   }
 };
@@ -125,4 +131,5 @@ $$('[data-item]').forEach(a => a.addEventListener('click', e => { e.preventDefau
 
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(!isEn())));
 if (/[?&]lang=en\b/.test(location.search)) setLang(true);
+else $$('[data-ph-zh]').forEach(i => i.placeholder = i.dataset.phZh); // 中文是預設語言，進頁面就要有範例提示
 }

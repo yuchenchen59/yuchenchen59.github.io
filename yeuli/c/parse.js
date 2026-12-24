@@ -18,8 +18,13 @@
     const say = (m, zh, en) => m.why.push({ zh, en });
 
     let m = mk('screen'); m.score = 90;
-    if (photo) { m.hard = true; say(m, '有漸層或連續色調，一色一版做不出來', 'Gradients and continuous tone cannot be built from a few spot screens'); }
-    else {
+    if (photo) {
+      // 網版可以用網點（半色調）做漸層，只是細膩度有限、要另外分色。分數壓在直噴之下，不會成為首選；少量時因製版成本列為不建議
+      m.score = o.qty < 50 ? 20 : o.qty >= 300 ? 40 : 36;
+      say(m, '漸層要用網點表現，細膩度有限，須打樣確認', 'Gradients have to be built from halftone dots, so fine tonal detail is limited and a sample must be approved');
+      if (o.qty < 50) say(m, `只做 ${n0(o.qty)} 件，每件分攤的製版成本高`, `At ${n0(o.qty)} pcs the screen set-up cost per piece is high`);
+      else say(m, `版數依分色而定${dark ? '，深色布另加白墊底' : ''}`, `The screen count depends on the separation${dark ? ', plus a white underbase on dark fabric' : ''}`);
+    } else {
       say(m, `${inks} 色${dark ? '，深色布加 1 版白墊底' : ''}，共 ${screens} 版`, `${inks} colour${inks === 1 ? '' : 's'}${dark ? ' plus a white underbase for dark fabric' : ''}: ${screens} screen${screens === 1 ? '' : 's'}`);
       if (screens > 6) { m.score -= 25; say(m, '版數偏多，製版與套色的工都會增加', 'A high screen count adds set-up and registration work'); }
       if (o.qty < 50) { m.score -= 35; say(m, `只做 ${n0(o.qty)} 件，每件分攤的製版成本高`, `At ${n0(o.qty)} pcs the screen set-up cost per piece is high`); }
@@ -85,6 +90,17 @@
     return { methods: list, best: list[0], prep, screens, inks, dark, white, photo, thin };
   }
 
+  /* 分色版清單。rgbs：圖檔拆出的主色（[r, g, b]）；j：judgePrint 的結果。
+     白布上的白色留布色、不製版（kind: 'fabric'）；深色布最前面多一張白墊底（kind: 'base'）。
+     count 是實際要製的版數，一定等於 j.screens，畫面上的張數和「共幾版」才會一致 */
+  const isWhiteInk = rgb => Math.min(rgb[0], rgb[1], rgb[2]) > 232;
+  function plateList(rgbs, j) {
+    const list = [];
+    if (j.dark) list.push({ kind: 'base' });
+    rgbs.forEach((rgb, i) => list.push({ kind: j.white && isWhiteInk(rgb) ? 'fabric' : 'ink', i }));
+    return { list, count: list.filter(p => p.kind !== 'fabric').length };
+  }
+
   /* 詢價單檢查。回傳 { ok, errors: { 欄位: 代碼 }, data }。today 可傳入以便測試 */
   const ITEMS = ['sport', 'casual', 'polo', 'knit', 'other'], METHODS = ['', 'screen', 'dtg', 'sub', 'unsure'];
   function validateEnquiry(d, today) {
@@ -107,6 +123,6 @@
     return { ok: !Object.keys(e).length, errors: e, data };
   }
 
-  const api = { lum, judgePrint, validateEnquiry, NAME, ITEMS, METHODS };
+  const api = { lum, judgePrint, plateList, isWhiteInk, validateEnquiry, NAME, ITEMS, METHODS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.YP = api;
 })(this);

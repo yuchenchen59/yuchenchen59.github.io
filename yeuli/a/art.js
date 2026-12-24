@@ -7,6 +7,13 @@
   const B = 'M-49 0C-34 10-16 11 0 11 16 11 34 10 49 0L120 23C112 60 116 106 140 120V374H-140V120C-116 106-112 60-120 23Z';
   const S = 'M-99 52C-72 50-54 30-36 13-22 2-10 0 0 0 10 0 22 2 36 13 54 30 72 50 99 52L88 114H-88Z';
   const R = 'M-120-8H120V8H-120Z';
+  // 紙樣用的外框：前片袖襱挖得深、後片袖襱較平（成衣圖沿用上面的 F、B）
+  const AF = [[120, 23], [98, 58], [106, 110], [140, 120]], AB = [[120, 23], [117, 56], [126, 98], [140, 120]];
+  const arm = (a, m) => `C${m * a[1][0]} ${a[1][1]} ${m * a[2][0]} ${a[2][1]} ${m * a[3][0]} ${a[3][1]}`, armR = (a, m) => `C${m * a[2][0]} ${a[2][1]} ${m * a[1][0]} ${a[1][1]} ${m * a[0][0]} ${a[0][1]}`;
+  const PF = `M-49 0C-44 30-24 47 0 47 24 47 44 30 49 0L120 23${arm(AF, 1)}V374H-140V120${armR(AF, -1)}Z`;
+  const PB = `M-49 0C-34 10-16 11 0 11 16 11 34 10 49 0L120 23${arm(AB, 1)}V374H-140V120${armR(AB, -1)}Z`;
+  const bz = (a, t) => [0, 1].map(i => (1 - t) ** 3 * a[0][i] + 3 * (1 - t) ** 2 * t * a[1][i] + 3 * (1 - t) * t * t * a[2][i] + t ** 3 * a[3][i]);
+  const nt = (a, ts) => ts.map(t => { const [x, y] = bz(a, t); return `M${x.toFixed(1)} ${y.toFixed(1)}h7M${(-x).toFixed(1)} ${y.toFixed(1)}h-7`; }).join('');
   const mir = s => s + `<g transform="scale(-1 1)">${s}</g>`;
   const num = (x, y, s) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" class="num" fill="${NAVY}">96</text>`;
   const stripes = mir(`<path d="M140 120V374H106C108 290 120 190 140 120Z" fill="${NAVY}"/><path d="M100 374C102 290 115 188 137 124" fill="none" stroke="${RED}" stroke-width="2.6"/>`);
@@ -21,7 +28,7 @@
   function scene(svg, compact) {
     const u = 'ya' + (uid++), fs = compact ? 27 : 21;
     const L = compact
-      ? { vb: [0, 0, 720, 660], f: [200, 62], b: [524, 62], sa: [160, 520], sb: [372, 520], r: [586, 535], sew: [360, 124, 1.1], ff: [184, 176, .8], fb: [540, 176, .8] }
+      ? { vb: [0, 0, 720, 660], f: [200, 62], b: [524, 62], sa: [156, 520], sb: [376, 520], r: [586, 535], sew: [360, 124, 1.1], ff: [184, 176, .8], fb: [540, 176, .8] }
       : { vb: [0, 0, 1000, 700], f: [262, 70], b: [590, 70], sa: [215, 548], sb: [445, 548], r: [760, 604], sew: [500, 112, 1.28], ff: [262, 132, 1], fb: [738, 132, 1] };
     svg.setAttribute('viewBox', L.vb.join(' '));
 
@@ -72,10 +79,10 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
 <g class="mk">${marks}</g></g>`;
     const lx = compact ? 62 : 66;
     const pieces =
-      pc('b', B, sew(B) + cl('M0 11V374') + grain(-72, 150, 320) + notch('M0 11V4M0 374v7M118 76h7M118.6 86h7M-118 76h-7M-118.6 86h-7') + lab(lx, 205, '後片 ×1', 'BACK ×1'), prB) +
+      pc('b', PB, sew(PB) + cl('M0 11V374') + grain(-72, 150, 320) + notch('M0 11V4M0 374v7' + nt(AB, [.46, .58])) + lab(lx, 205, '後片 ×1', 'BACK ×1'), prB) +
       pc('sa', S, sew(S) + grain(-60, 50, 104) + notch('M0 0v-7M64 38l4.1-5.7M-64 38l-4.1-5.7M-74.5 44.5l-3.2-6.2') + lab(compact ? 24 : 16, compact ? 88 : 84, '袖片 ×2', compact ? 'SLEEVE' : 'SLEEVE ×2'), prS) +
       pc('sb', S, sew(S) + grain(-60, 50, 104) + notch('M0 0v-7M64 38l4.1-5.7M74.5 44.5l3.2-6.2M-64 38l-4.1-5.7'), prS) +
-      pc('f', F, sew(F) + cl('M0 47V374') + grain(-72, 150, 320) + notch('M0 47V40M0 374v7M113.5 81h7M-113.5 81h-7') + lab(lx, 205, '前片 ×1', 'FRONT ×1'), prF) +
+      pc('f', PF, sew(PF) + cl('M0 47V374') + grain(-72, 150, 320) + notch('M0 47V40M0 374v7' + nt(AF, [.52])) + `<g class="cw"><path d="M-134 134H134M-134 127v14M134 127v14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lab(-70, 126, '胸寬 54', 'Chest 54')}</g>` + lab(lx, 205, '前片 ×1', 'FRONT ×1'), prF) +
       pc('r', R, sew(R) + cl('M-120 0H120') + notch('M0-8v-7M0 8v7'), '', NAVY, '#fff');
 
     /* 尺寸標註與規格表（只在紙樣階段出現） */
@@ -83,12 +90,11 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
     const wt = (x, y, zh, en, more = '') => `<text x="${x}" y="${y}" fill="#fff" data-zh="${zh}" data-en="${en}" ${more}></text>`;
     const [fx, fy] = L.f, [bx, by] = L.b, [ax, ay] = L.sa, [rx, ry] = L.r;
     const dimV = (x, a, b, zh, en) => `<path d="M${x} ${a}V${b}M${x - 7} ${a}h14M${x - 7} ${b}h14" ${DL}/><path d="M${x + 7} ${a}h14M${x + 7} ${b}h14" ${DL} stroke-dasharray="2 3" opacity=".7"/>` + wt(0, 0, zh, en, `text-anchor="middle" transform="translate(${x - 12} ${(a + b) / 2}) rotate(-90)"`);
-    let lay = `<path d="M${fx - 140} ${fy + 402}H${fx + 140}M${fx - 140} ${fy + 395}v14M${fx + 140} ${fy + 395}v14" ${DL}/>` + wt(fx, fy + 402 + fs + 7, '胸寬 54', 'Chest 54', 'text-anchor="middle"') +
-      dimV(fx - 170, fy, fy + 374, '衣長 72', 'Length 72') +
+    let lay = dimV(fx - 170, fy, fy + 374, '衣長 72', 'Length 72') +
       `<path d="M${bx - 120} ${by - 26}H${bx + 120}M${bx - 120} ${by - 33}v14M${bx + 120} ${by - 33}v14" ${DL}/><path d="M${bx - 120} ${by - 15}V${by + 14}M${bx + 120} ${by - 15}V${by + 14}" ${DL} stroke-dasharray="2 3" opacity=".7"/>` + wt(bx, by - 36, '肩寬 46', 'Shoulder 46', 'text-anchor="middle"') +
       dimV(ax - 122, ay, ay + 114, '袖長 22', 'Sleeve 22') +
       wt(rx, ry + (compact ? 41 : 38), '領口羅紋 ×1', 'NECK RIB ×1', 'text-anchor="middle"');
-    if (compact) lay += wt(rx, ry + 91, '示意尺寸・單位 cm', 'Illustrative · cm', 'text-anchor="middle" opacity=".8"');
+    if (compact) lay += wt(L.vb[2] - 10, ry + 92, '示意尺寸（cm）', 'Illustrative · cm', 'text-anchor="end" opacity=".85"');
     else {
       const tx = 780, tw = 214, rows = [['裁片', 'Panels', '5'], ['胸寬', 'Chest', '54'], ['衣長', 'Length', '72'], ['肩寬', 'Shoulder', '46'], ['袖長', 'Sleeve', '22']];
       lay += `<g><rect x="${tx}" y="46" width="${tw}" height="216" ${DL}/><path d="M${tx} 82H${tx + tw}" ${DL}/>` + wt(tx + 12, 71, '短袖圓領運動上衣', 'S/S training tee', 'font-weight="700"') +
@@ -112,7 +118,7 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
 <g class="gb" opacity="0">${gar('b')}</g><g class="gf" opacity="0">${gar('f')}</g><g class="fin" opacity="0">${fin}</g></g>`;
 
     const $ = s => svg.querySelector(s), $$ = s => [...svg.querySelectorAll(s)];
-    const P = {}; $$('.pc').forEach(e => P[e.dataset.k] = { g: e, fb: e.querySelector('.fb'), pp: e.querySelector('.pp'), mk: e.querySelector('.mk'), lb: e.querySelector('.lb') });
+    const P = {}; $$('.pc').forEach(e => P[e.dataset.k] = { g: e, fb: e.querySelector('.fb'), pp: e.querySelector('.pp'), mk: e.querySelector('.mk'), lb: [...e.querySelectorAll('.lb,.cw path')] });
     const [sx, sy, ss] = L.sew;
     // [起點 x, y] → [終點 x, y, 旋轉, 橫向縮放]
     const T = { f: [L.f, [sx, sy, 0, 1]], b: [L.b, [sx, sy, 0, 1]], sa: [L.sa, [sx - 106 * ss, sy + 43 * ss, 55, .5]], sb: [L.sb, [sx + 106 * ss, sy + 43 * ss, -55, .5]], r: [L.r, [sx, sy + 22 * ss, 0, .38]] };
@@ -129,7 +135,7 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
       kn.setAttribute('transform', `translate(${kx} 0)`); kn.style.opacity = cRaw > 0 && cRaw < 1 ? .9 : 0;
       for (const k in T) {
         const [a, b] = T[k], o = P[k], cut = cRaw >= 1 ? 1 : seg(kx, a[0] - half[k], a[0] + half[k]);
-        o.fb.style.opacity = cut; if (o.lb) o.lb.style.opacity = 1 - seg(pr, 0, .5);
+        o.fb.style.opacity = cut; o.lb.forEach(e => e.style.opacity = 1 - seg(pr, 0, .5));
         o.mk.style.opacity = 1 - seg(j, 0, .35);
         const s = mix(1, ss, j);
         o.g.setAttribute('transform', `translate(${mix(a[0], b[0], j)} ${mix(a[1], b[1], j)}) rotate(${b[2] * j}) scale(${mix(1, b[3], j) * s} ${s})`);
@@ -142,9 +148,9 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
       gb.setAttribute('transform', `translate(${L.fb[0] + (1 - fi) * 50} ${L.fb[1]}) scale(${L.fb[2]})`);
       sts.forEach(e => { e.style.opacity = st * (1 - fi); e.style.strokeDashoffset = -26 * st; });
       finG.style.opacity = seg(fi, .55, 1);
-      // 文字：轉場前段留著上一步，中段空白，圖到位後才換成下一步
+      // 文字：任何捲動位置都有一步的文字。轉場走到一半（圖已經變成下一步的樣子）就換成下一步，前後兩段文字用淡入淡出交疊
       let k = 0;
-      TR.forEach(([a, b], i) => { const t = (p - a) / (b - a); if (t >= .85) k = i + 1; else if (t > .35) k = -1; });
+      TR.forEach(([a, b], i) => { if ((p - a) / (b - a) >= .5) k = i + 1; });
       return k;
     }
     const lang = en => $$('[data-zh]').forEach(e => e.textContent = e.dataset[en ? 'en' : 'zh']);

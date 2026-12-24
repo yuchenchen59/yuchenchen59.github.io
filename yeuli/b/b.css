@@ -354,3 +354,78 @@ html[lang=en] .ft h3{font:600 16px/1.2 var(--cd);letter-spacing:.16em;text-trans
 .brand{min-height:44px}.sc-sec summary{min-height:44px}
 .contact dd a,.ft-top p a{display:inline-block;padding:10px 0}.contact>div{align-items:center}
 .hint a{padding-block:11px}.ft nav a{padding:10px 0;line-height:1.5}
+/* 第 2 輪：工具結果 */
+.nb{white-space:nowrap}
+.sc-dl em{display:block;font-style:normal;font-weight:500;font-size:15px;line-height:1.55;color:#5a0c0e;background:#fbe9e9;border-left:4px solid var(--red);padding:7px 10px;margin-top:8px}
+.sc-eg{font-weight:700;color:var(--k)!important;background:var(--paper);border-left:4px solid var(--k);padding:12px 14px;margin:12px 0}
+.sc-empty .sc-acts{margin-top:20px}
+
+/* ===== 第 2 輪修改 ===== */
+/* 矮筆電螢幕：標題跟著高度縮，證明列與按鈕不捲動就看得到 */
+@media(min-width:761px){h1{font-size:clamp(50px,min(7.5vw,12vh),118px)}html[lang=en] h1{font-size:clamp(52px,min(7.4vw,12.6vh),116px)}}
+@media(min-width:761px) and (max-height:800px){
+  .hero-main{padding-top:calc(var(--hh) + 14px);padding-bottom:20px}
+  .hero .eyebrow{margin-bottom:10px}.hero-sub{margin-top:12px;font-size:16px;line-height:1.6}.cta{margin-top:16px}
+  .proof-in{padding-block:12px 14px}.pl{padding-bottom:7px;margin-bottom:8px}.pg .num{font-size:clamp(40px,3.6vw,50px)}
+}
+@media(min-width:761px) and (max-height:700px){
+  h1{font-size:clamp(46px,min(7.5vw,11.4vh),118px)}html[lang=en] h1{font-size:clamp(48px,min(7.4vw,12vh),116px)}
+  .cta .btn{min-height:48px;padding-block:9px}
+}
+/* 英文導覽較寬：提早改用選單，避免擠在一起 */
+@media(max-width:1120px){html[lang=en] .nav{display:none}html[lang=en] .burger{display:block}html[lang=en] .bn i{display:block}html[lang=en] .hd .lg{display:inline}html[lang=en] .hd .qs{display:none}}
+@media(max-width:760px){html[lang=en] .hd .lg{display:none}html[lang=en] .hd .qs{display:inline}}
+
+/* 英文實績標題：一句一行 */
+html[lang=en] #h-record{font-size:clamp(36px,4.5vw,66px)}
+html[lang=en] #h-record .ph{display:block}
+
+/* 數字帶：四個不重複第一屏的數據 */
+.figs dt{display:flex;align-items:baseline;gap:.06em}
+.figs dt>i{font:900 .3em/1 var(--zh);color:#ff4a4e;margin-left:6px;letter-spacing:.04em}
+html[lang=en] .figs dt>i{font:700 .26em/1 var(--cd);letter-spacing:.08em;text-transform:uppercase}
+.figs dd{max-width:17em;text-wrap:balance}
+
+/* 品牌牆上方導回驗廠段 */
+.wall-note{margin:calc(clamp(36px,4.6vw,64px) * -.45) 0 22px;font-size:16px;color:var(--mute);padding-left:14px;border-left:4px solid var(--red)}
+.wall-note a{color:var(--k);font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px;padding-block:10px}
+.wall-note a:hover{color:var(--red2)}
+
+/* 三種印法：印花成品特寫 */
+.methods{border-top:0;gap:clamp(12px,1.6vw,24px)}
+.methods li,.methods li+li{padding:0;border:0;display:flex;flex-direction:column;background:var(--paper)}
+.methods figure{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e4e3e0}
+.methods img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.methods li:hover img{transform:scale(1.04)}
+.methods figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--k);font-size:14px;line-height:1;padding:7px 10px;letter-spacing:.06em}
+.mt{padding:22px clamp(18px,2vw,28px) 26px;border-top:3px solid var(--k);flex:1}
+.methods .mt>p:last-child{color:var(--mute);max-width:24em}
+
+/* 詢價橫幅：照片只佔右側、不放大，左側留給標題 */
+.enq-band img{inset:0 0 0 auto;width:min(62%,1003px);object-position:38% 40%;filter:saturate(.85) contrast(1.06) brightness(.82)}
+.enq-band:before{inset:0 0 0 auto;width:min(62%,1003px);background:linear-gradient(90deg,var(--k) 0,#0b0b0ce0 16%,#0b0b0c80 38%,#0b0b0c1f 62%,#0b0b0c1f),linear-gradient(#0b0b0c8c,#0b0b0c00 26%,#0b0b0c00 58%,var(--k))}
+
+/* 頁尾聲明：分隔線與上方四欄等寬 */
+.ft-legal{max-width:none}.ft-legal p{max-width:76em}
+
+@media(max-width:1000px){
+  .enq-band img,.enq-band:before{inset:0;width:100%}
+  .enq-band:before{background:linear-gradient(90deg,#0b0b0cf0 0,#0b0b0cc7 40%,#0b0b0c73 80%),linear-gradient(#0b0b0c80,#0b0b0c00 30%,#0b0b0c00 55%,var(--k))}
+}
+@media(max-width:760px){
+  .figs dt{font-size:clamp(64px,20vw,84px)}
+  .wall-note{margin:-6px 0 18px;font-size:15px}
+  .methods li,.methods li+li{display:flex;padding:0;border:0}
+  .methods figure{aspect-ratio:16/9}.mt{padding:16px 16px 20px}
+  .enq-band:before{background:linear-gradient(#0b0b0c80,#0b0b0cb3 34%,#0b0b0cf0 64%,var(--k))}
+}
+@media(min-width:1001px){.ft-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(max-content,1fr)}}
+@media(max-width:379px){.bn i{display:none!important}.hd-in{padding-inline:12px 8px}.hd-act{gap:4px}}
+@media(max-width:345px){.hd .btn.sm{display:none}}
+
+/* 英文實績列有兩個標籤時直排，文字欄才不會被擠成一行一個字 */
+@media(min-width:761px){html[lang=en] .sc-pills{flex-direction:column;align-items:flex-end}}
+/* 小標右側的年份與件數不能被擠扁（英文手機版會凸出框線） */
+.gh em{flex:none}
+/* 320 寬的小手機：品牌牆大字與按鈕再縮一點，不出現橫向捲動 */
+@media(max-width:345px){.wall li.big{font-size:32px}.cta .btn{padding-inline:12px;font-size:15px}.range-t{font-size:14px}}

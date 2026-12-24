@@ -30,14 +30,23 @@ if ('IntersectionObserver' in window) {
   $$('main section[id]').forEach(s => io.observe(s));
 }
 
-$$('.cmp-tabs button').forEach(b => b.onclick = () => { $('.cmp').dataset.show = b.dataset.m; $$('.cmp-tabs button').forEach(q => q.setAttribute('aria-pressed', q === b)); });
+/* 三種印法：手機是頁籤，一次看一種。頁籤會貼在頁首下方，卡片底部另有「下一種」 */
+{
+  const cmp = $('.cmp'), tabs = $$('.cmp-tabs button'), wrap = $('.cmp-wrap');
+  const show = (m, jump) => {
+    cmp.dataset.show = m; tabs.forEach(q => q.setAttribute('aria-pressed', q.dataset.m === String(m))); $('#cmp-n').textContent = `${+m + 1} / ${tabs.length}`;
+    if (jump) { const top = wrap.getBoundingClientRect().top, line = hd.getBoundingClientRect().bottom + 10; if (top < line - 4 || jump === 'next') scrollTo({ top: scrollY + top - line, behavior: still ? 'auto' : 'smooth' }); }
+  };
+  tabs.forEach(b => b.onclick = () => show(b.dataset.m, true));
+  $$('.cmp-next').forEach(b => b.onclick = () => { show(b.dataset.m, 'next'); tabs[b.dataset.m].focus({ preventScroll: true }); });
+}
 
-/* ---------- 第一屏：網版台。進站自動刮完三版，停在成品；再邀請自己拖一次 ---------- */
+/* ---------- 第一屏：網版台。進站先看到印好的成品，停約三秒後自動示範三版（約 2.4 秒），再邀請自己拖一次 ---------- */
 {
   const HERO = window.YHERO, art = $('#hero-art'), stage = $('#stage'), sq = $('#sq'), NL = HERO.layers.length;
   art.innerHTML = `<defs>${HERO.defs}${HERO.layers.map((l, i) => `<clipPath id="hc${i}"><rect x="0" y="0" width="800" height="520"/></clipPath>`).join('')}</defs>${HERO.garment}${HERO.layers.map((l, i) => `<g color="${l.ink}" clip-path="url(#hc${i})">${l.svg}</g>`).join('')}<use href="#hb" fill="url(#hk)" opacity=".5"/>`;
   const rects = HERO.layers.map((l, i) => art.querySelector(`#hc${i} rect`));
-  let layer = NL, x = 0, mode = 'done', raf = 0, grab = null;
+  let layer = NL, x = 0, mode = 'done', raf = 0, grab = null, demo = 0;
   const render = () => {
     const W = stage.clientWidth, sw = sq.hidden ? 0 : sq.offsetWidth, c = W ? (x * (W - sw) + sw / 2) / W * 800 : x * 800;
     rects.forEach((r, i) => r.setAttribute('width', i < layer ? 800 : i === layer && x > 0 ? (x >= 1 ? 800 : c) : 0));
@@ -47,8 +56,8 @@ $$('.cmp-tabs button').forEach(b => b.onclick = () => { $('.cmp').dataset.show =
     const done = mode === 'done', n = Math.min(layer + 1, NL), L = HERO.layers[Math.min(layer, NL - 1)];
     $('#inks').innerHTML = HERO.layers.map((l, i) => `<li class="${i < layer ? 'ok' : i === layer ? 'on' : ''}"><i style="background:${l.ink}"></i><span>0${i + 1} ${T(l.name.zh, l.name.en)}</span></li>`).join('');
     $('#press-no').textContent = `SCREEN 0${n} / 0${NL}`;
-    $('#press-msg').textContent = done ? T('三版套準完成', '3 screens in register') : mode === 'auto' ? T(`第 ${n} 版・${L.name.zh}`, `Screen ${n} · ${L.name.en}`) : T(`第 ${n} 版・按住刮刀往右拖`, `Screen ${n} · drag the squeegee right`);
-    $('#press-try').textContent = done ? T('自己刮一次', 'Pull it yourself') : T('自動示範', 'Replay demo');
+    $('#press-msg').textContent = done ? T('三版套準完成', '3 screens in register') : mode === 'auto' ? T(`第 ${n} 版・${L.name.zh}`, `Screen\u00a0${n}: ${L.name.en}`) : T(`第 ${n} 版・按住刮刀往右拖`, `Screen\u00a0${n}: drag\u00a0right`);
+    $('#press-try').textContent = mode === 'manual' ? T('自動示範', 'Replay demo') : T('自己刮一次', 'Pull it yourself');
     sq.style.setProperty('--inkc', L.ink); sq.hidden = done; stage.classList.toggle('done', done); stage.classList.toggle('manual', mode === 'manual');
   };
   const finish = () => { cancelAnimationFrame(raf); mode = 'done'; layer = NL; x = 0; grab = null; ui(); render(); };
@@ -56,19 +65,23 @@ $$('.cmp-tabs button').forEach(b => b.onclick = () => { $('.cmp').dataset.show =
   function auto(lead) {
     cancelAnimationFrame(raf); mode = 'auto'; layer = 0; x = 0; ui(); render();
     if (still) return finish();
-    const DUR = 300, GAP = 50; let t0 = null;
+    const DUR = 640, GAP = 130; let t0 = null; clearTimeout(demo);
     const tick = t => { if (t0 === null) t0 = t + lead; const e = (t - t0) / DUR; x = ease(e); render(); if (e >= 1) { layer++; x = 0; if (layer >= NL) return finish(); ui(); t0 = t + GAP; } raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
   }
-  const manual = () => { cancelAnimationFrame(raf); mode = 'manual'; layer = 0; x = 0; ui(); render(); };
+  const manual = () => { clearTimeout(demo); cancelAnimationFrame(raf); mode = 'manual'; layer = 0; x = 0; ui(); render(); };
   const adv = v => { x = Math.max(x, Math.min(1, v)); if (x >= .985) { layer++; x = 0; if (layer >= NL) { finish(); $('#press-try').focus({ preventScroll: true }); } else { ui(); render(); } return true; } render(); return false; };
   sq.addEventListener('pointerdown', e => { if (mode === 'auto') { cancelAnimationFrame(raf); mode = 'manual'; ui(); } try { sq.setPointerCapture(e.pointerId); } catch {} grab = { x0: e.clientX, v: x }; sq.classList.add('grab'); });
   sq.addEventListener('pointermove', e => { if (!grab) return; const span = Math.max(1, stage.clientWidth - sq.offsetWidth); if (adv(grab.v + (e.clientX - grab.x0) / span)) { grab = null; sq.classList.remove('grab'); } });
   const up = () => { grab = null; sq.classList.remove('grab'); }; sq.addEventListener('pointerup', up); sq.addEventListener('pointercancel', up);
   sq.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); if (mode === 'auto') { cancelAnimationFrame(raf); mode = 'manual'; ui(); } adv(x + .125); } });
-  $('#press-try').onclick = () => { if (mode === 'done') { manual(); sq.focus({ preventScroll: true }); } else auto(0); };
+  $('#press-try').onclick = () => { if (mode === 'manual') auto(0); else { manual(); sq.focus({ preventScroll: true }); } };
   addEventListener('resize', render); D.addEventListener('yl:lang', ui);
-  auto(80);
+  finish();
+  // 自動示範：等訪客看過標題再開始；已經往下捲、分頁在背景或已經動手操作就不播。減少動態效果時維持成品畫面
+  // 自動示範等頁面與字型都載完、再停 3.4 秒才開始：訪客先看到成品，再看它一版一版印出來
+  if (!still) Promise.all([new Promise(r => D.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })), D.fonts ? D.fonts.ready : 0])
+    .then(() => { if (mode === 'done') demo = setTimeout(() => { if (mode === 'done' && scrollY < 200 && !D.hidden) auto(260); }, 3400); });
 }
 
 /* ---------- 詢價單 ---------- */

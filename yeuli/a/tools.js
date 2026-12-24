@@ -79,8 +79,11 @@ const SLOT = {
   pants: { f: { lleg: [112, 60, 24, 18], rleg: [64, 60, 24, 18], leg: [112, 60, 24, 18] }, b: {} }
 };
 const SLV = { tee: [166, 82, 42, 188, 58], long: [170, 120, 78, 190, 104] }; // [中心 x, y, 旋轉, 圓點 x, y]，右袖取鏡射
+const baseOf = r => { const s = r.garment?.shape || 'tee'; return s === 'polo' && r.garment.sleeve === 'long' ? 'long' : ({ polo: 'tee', jacket: 'long', hoodie: 'long' }[s] || s); };
+// 預覽圖上畫得出來的位置；帽子、口袋、肩、領這些畫不出來的，在圖例註明
+const drawn = (r, k) => { const s = r.garment?.shape || 'tee', base = baseOf(r), top = !/shorts|pants/.test(s); if (/sleeve/.test(k)) return top && !!SLV[base]; const S = SLOT[top ? (base === 'tank' ? 'tank' : 'top') : s] || SLOT.top; return !!(S.f[k] || S.b[k]); };
 function flat(r, back) {
-  const s = r.garment?.shape || 'tee', base = { polo: 'tee', jacket: 'long', hoodie: 'long' }[s] || s, c = r.color, hex = c?.hex || '#ffffff', id = 'cm' + (back ? 1 : 0), fill = c?.pattern === 'camo' ? `url(#${id})` : hex;
+  const s = r.garment?.shape || 'tee', base = baseOf(r), c = r.color, hex = c?.hex || '#ffffff', id = 'cm' + (back ? 1 : 0), fill = c?.pattern === 'camo' ? `url(#${id})` : hex;
   const dark = YP.lum(hex) < .45, ln = dark ? '#ffffff' : '#0e1a3d', top = !/shorts|pants/.test(s);
   let d = SH[base]; if (back && top && base !== 'tank') d = d.replace('C86 46 114 46 126 34', 'C88 39 112 39 126 34'); if (back && base === 'tank') d = d.replace('C76 62 124 62 128 30', 'C78 44 122 44 128 30');
   const x = [], dash = 'stroke-dasharray="3 2.6" stroke-width="1"';
@@ -140,32 +143,42 @@ let fillForm = () => {};
     const row = (k, v, o = {}) => out.push(Object.assign({ k, v, tag: v ? 'said' : 'miss' }, o));
     // 品項：泛稱不當成客人說的款式
     if (g && g.assumed) row(L('品項', 'Garment'), L(`${g.word}（款式未說明，先以短袖圓領示意）`, `${g.word[0].toUpperCase() + g.word.slice(1)} (style not given; shown as a short-sleeve crew neck)`) + (g.more ? sep + g.more.map(W).join(sep) : ''), { tag: 'asm' });
+    else if (g && g.or) row(L('品項', 'Garment'), [g, ...(g.more || [])].map(W).join(L(' 或 ', ' or ')) + L('（尚未決定）', ' (not decided)'), { tag: 'miss' });
     else if (g) row(L('品項', 'Garment'), [g, ...(g.more || [])].map(W).join(sep));
     else row(L('品項', 'Garment'), r.garmentVague ? L(`只說「${r.garmentVague}」，還不知道是哪一種`, `Only "${r.garmentVague}" so far; garment type needed`) : '', { tag: 'miss' });
     // 數量：範圍、分項、各幾件都照客人說的寫
     if (q) {
-      const n = `${q.approx ? L('約 ', 'approx. ') : ''}${N(q.n)} ${U(q.unit)}`;
-      row(L('數量', 'Quantity'), q.max ? L(`${N(q.n)} 至 ${N(q.max)} ${q.unit}`, `${N(q.n)} to ${N(q.max)} ${U(q.unit)}`) : q.list ? L(`${q.list.map(x => N(x) + ' ' + q.unit).join('＋')}，合計 ${N(q.n)} ${q.unit}`, `${q.list.map(N).join(' + ')} = ${N(q.n)} ${U(q.unit)}`)
-        : q.each ? (q.exact ? L(`每色 ${N(q.each)} ${q.unit}，共 ${N(q.n)} ${q.unit}`, `${N(q.each)} per colour, ${N(q.n)} ${U(q.unit)} in total`) : L(`各 ${N(q.each)} ${q.unit}（總數待確認）`, `${N(q.each)} ${U(q.unit)} each (total to confirm)`))
-        : n + (q.dozen ? L(`（${N(q.dozen)} 打）`, ` (${N(q.dozen)} dozen)`) : ''));
+      const n = `${q.approx ? L('約 ', 'approx. ') : ''}${N(q.n)} ${U(q.unit)}`, byCol = q.groups && q.groups === r.colors.length;
+      row(L('數量', 'Quantity'), q.max ? (q.alt ? L(`${N(q.n)} ${q.unit}或 ${N(q.max)} ${q.unit}`, `${N(q.n)} or ${N(q.max)} ${U(q.unit)}`) : L(`${N(q.n)} 至 ${N(q.max)} ${q.unit}`, `${N(q.n)} to ${N(q.max)} ${U(q.unit)}`)) : q.list ? L(`${q.list.map(x => N(x) + ' ' + q.unit).join('＋')}，合計 ${N(q.n)} ${q.unit}`, `${q.list.map(N).join(' + ')} = ${N(q.n)} ${U(q.unit)}`)
+        : q.each ? (q.exact ? L(`${byCol ? '每色' : '各'} ${N(q.each)} ${q.unit}，共 ${N(q.n)} ${q.unit}`, `${N(q.each)} ${byCol ? 'per colour' : 'each'}, ${N(q.n)} ${U(q.unit)} in total`) : L(`各 ${N(q.each)} ${q.unit}（總數待確認）`, `${N(q.each)} ${U(q.unit)} each (total to confirm)`))
+        : q.cap ? L(`最多 ${N(q.n)} ${q.unit}`, `Up to ${N(q.n)} ${U(q.unit)}`) : q.min ? L(`${N(q.n)} ${q.unit}以上`, `${N(q.n)} ${U(q.unit)} or more`)
+        : n + (q.dozen ? L(`（${N(q.dozen)} 打）`, ` (${N(q.dozen)} dozen)`) : ''),
+        q.exact || q.each ? {} : { sub: q.spare ? L('另有備品，總數還需要確認。', 'Spares are extra, so the total still needs confirming.') : q.list ? L('分項加總而來，總數請再確認。', 'Added up from the parts; please confirm the total.') : L('還需要一個確定的數字。', 'One firm number is still needed.') });
     } else row(L('數量', 'Quantity'), r.qtyVague ? L(`只說「${r.qtyVague}」，需要一個數字`, `Only "${r.qtyVague}" so far; a number is needed`) : '', { tag: 'miss' });
-    row(L('底色', 'Body colour'), r.colors.map(W).join(sep) + (r.colorSplit ? L('（各半）', ' (split evenly)') : ''));
+    row(L('底色', 'Body colour'), [r.colors.map(W).join(r.colorOr ? L(' 或 ', ' or ') : sep) + (r.colorOr ? L('（尚未決定）', ' (not decided)') : '') + (r.colorSplit ? L('（各半）', ' (split evenly)') : ''), r.pantone && 'Pantone ' + r.pantone].filter(Boolean).join(sep), r.colorOr ? { tag: 'miss' } : {});
     row(L('布料', 'Fabric'), [...r.funcs.map(W), r.gsm].filter(Boolean).join(sep));
-    row(L('圖案', 'Artwork'), d && (d.none ? L('不印花', 'No print') : [d.pos.map(W).join(sep), d.colors && L(`${d.colors} 色`, `${d.colors} colour${d.colors > 1 ? 's' : ''}`), d.gradient && L('有漸層或照片', 'gradient or photo'), d.embroidery && L('刺繡', 'embroidery'), d.personal && L('每件內容不同', 'individually personalised')].filter(Boolean).join(L('，', '; ')) || L('有圖案，位置與顏色未說明', 'Artwork required; position and colours not given')));
-    if (r.route) row(r.route.said ? L('指定印法', 'Print method') : L('建議印法', 'Print method'), W(r.route), { sub: en ? r.route.whyEn : r.route.why, tag: r.route.said ? 'said' : 'sug' });
+    const ex = d && d.excl ? d.excl.map(x => en ? x.en.toLowerCase() : x.zh).join(sep) : '';
+    if (d && d.onlyExcl) row(L('圖案', 'Artwork'), L(`不印：${ex}（其他位置沒有提到）`, `No print on: ${ex} (other positions not mentioned)`), { tag: 'miss' });
+    else row(L('圖案', 'Artwork'), d && (d.none ? L('不印花', 'No print') : [d.pos.map(W).join(sep), ex && L(`不印：${ex}`, `no print on: ${ex}`), d.colors && L(`${d.colors} 色`, `${d.colors} colour${d.colors > 1 ? 's' : ''}`), d.gradient && L('有漸層或照片', 'gradient or photo'), d.embroidery && L('刺繡', 'embroidery'), d.personal && L('每件內容不同', 'individually personalised')].filter(Boolean).join(L('，', '; ')) || L('有圖案，位置與顏色未說明', 'Artwork required; position and colours not given')));
+    if (r.route) row(r.route.said ? L('指定印法', 'Print method') : r.route.undecided ? L('印法', 'Print method') : L('建議印法', 'Print method'), W(r.route), { sub: en ? r.route.whyEn : r.route.why, tag: r.route.said ? 'said' : r.route.undecided ? 'miss' : 'sug' });
     row(L('尺寸', 'Sizes'), r.sizes && W(r.sizes));
     // 交期：確切日期、只到月份、已經過了、只有說法，四種分開處理
     const bat = r.batches ? L(`，分 ${r.batches} 批交貨`, `, in ${r.batches} shipments`) : '', K = L('希望交期', 'In-hand date');
+    const roll = du && du.rolled ? L(`今年的 ${du.rolled} 已經過了，先以明年計算，請確認年份。`, `${du.rolled} has already passed this year, so next year is assumed. Please confirm the year.`) : '';
     if (!du) row(K, '');
     else if (du.prec === 'vague') row(K, W(du), { tag: 'miss' });
-    else if (du.prec === 'month') row(K, W(du) + bat, du.past ? { sub: L('這個月份已經過了，請確認年份。', 'This month has already passed. Please confirm the year.'), warn: 1 } : { sub: L('只說到月份，確切日期還需要確認。', 'Month only; the exact day still needs confirming.') });
+    else if (du.prec === 'month') row(K, W(du) + bat, du.past ? { sub: L('這個月份已經過了，請確認年份。', 'This month has already passed. Please confirm the year.'), warn: 1 } : du.rolled ? { tag: 'asm', sub: roll, warn: 1 } : { sub: L('只說到月份，確切日期還需要確認。', 'Month only; the exact day still needs confirming.') });
     else if (du.past) row(K, (en ? enDate(du.date) : du.date) + (du.roc ? L(`（民國 ${du.roc} 年）`, ` (ROC year ${du.roc})`) : '') + bat, { sub: L(`這個日期已經過了${du.roc ? `，民國 ${du.roc} 年是西元 ${du.roc + 1911} 年` : ''}。請確認年份。`, `This date has already passed${du.roc ? `: ROC year ${du.roc} is ${du.roc + 1911}` : ''}. Please confirm the year.`), warn: 1 });
+    else if (du.rolled) row(K, (en ? enDate(du.date) : du.date) + bat, { tag: 'asm', sub: roll, warn: 1 });
+    else if (du.to) row(K, L(`${du.date} 至 ${du.to}`, `${enDate(du.date)} to ${enDate(du.to)}`) + bat, { sub: L('是一段期間，最晚哪一天要到貨還需要確認。', 'A date range; the latest in-hand day still needs confirming.') });
     else row(K, L(`${du.date}${du.roc ? `（民國 ${du.roc} 年）` : ''}，距今 ${du.days} 天`, `${enDate(du.date)}, ${du.days} days from today`) + bat);
-    row(L('預算', 'Budget'), b && (b.cap && en ? 'Up to ' : '') + (b.cur === 'USD' ? `US$ ${N2(b.n)}` : b.cur === 'TWD' ? L(`${N(b.n)} 元`, `TWD ${N(b.n)}`) : `$${N2(b.n)}`) + (b.cap && !en ? '以內' : '') + L(`（${[b.per === true ? '每件' : b.per === false ? '總預算' : '單價或總額待確認', !b.cur && '幣別待確認'].filter(Boolean).join('，')}）`, [b.per === true ? ' per piece' : b.per === false ? ' in total' : ' (per piece or total to confirm)', !b.cur && ' (currency to confirm)'].filter(Boolean).join('')));
+    const amt = b && !b.open && N2(b.n) + (b.max ? L(' 至 ', ' to ') + N2(b.max) : '');
+    row(L('預算', 'Budget'), b && (b.open ? L('不設上限', 'No fixed limit') : (b.cap && en ? 'Up to ' : '') + (b.cur === 'USD' ? `US$ ${amt}` : b.cur === 'TWD' ? L(`${amt} 元`, `TWD ${amt}`) : CUR[b.cur] ? L(`${CUR[b.cur][0]} ${amt}`, `${CUR[b.cur][1]} ${amt}`) : `$${amt}`) + (b.cap && !en ? '以內' : '') + L(`（${[b.per === true ? '每件' : b.per === false ? '總預算' : '單價或總額待確認', !b.cur && '幣別待確認'].filter(Boolean).join('，')}）`, [b.per === true ? ' per piece' : b.per === false ? ' in total' : ' (per piece or total to confirm)', !b.cur && ' (currency to confirm)'].filter(Boolean).join(''))));
     row(L('用途', 'End use'), r.use && W(r.use));
     return out;
   };
-  const N2 = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const N2 = n => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const CUR = { JPY: ['日圓', 'JPY'], CNY: ['人民幣', 'CNY'], EUR: ['歐元', 'EUR'], HKD: ['港幣', 'HKD'], GBP: ['英鎊', 'GBP'] };
   const TAG = { said: ['您提到的', 'You said'], sug: ['系統建議', 'Suggested'], asm: ['系統假設', 'Assumed'], miss: ['還缺', 'Missing'] };
   const text = (r, en) => [en ? '[Development brief]' : '【開發單】', ...rows(r, en).map(x => `${x.k}${en ? ': ' : '：'}${x.v || (en ? 'to be confirmed' : '待確認')}${x.tag === 'asm' ? (en ? ' [assumed]' : '〔系統假設〕') : ''}${x.warn ? (en ? ' [' : '〔') + x.sub + (en ? ']' : '〕') : ''}`), ...(r.questions.length ? ['', en ? 'To be confirmed:' : '待確認事項：', ...r.questions.map((q, i) => `${i + 1}. ${en ? q.en : q.zh}`)] : []), '', (en ? 'Original request: ' : '原始需求：') + r.raw.trim()].join('\n');
   const draw = () => {
@@ -174,7 +187,8 @@ let fillForm = () => {};
     col.innerHTML = r.colors.length ? r.colors.map(c => `<u style="background:${c.hex}"></u>${esc(en ? c.en : c.zh)}`).join('') + (r.colors.length > 1 ? `<em>${en ? `shown in ${r.color.en.toLowerCase()}` : `以${r.color.zh}色示意`}</em>` : '') : `<u style="background:#fff"></u>` + (en ? 'Colour not given, shown in white' : '底色未指定，以白色示意');
     const top = !/shorts|pants/.test(g?.shape || ''), tbc = { sleeve: ['（左右待確認）', ' (side to confirm)'], leg: ['（左右待確認）', ' (side to confirm)'], allQ: ['（範圍待確認）', ' (extent to confirm)'] };
     const style = !g || g.assumed ? `<em>${en ? 'Style not given; drawn as a short-sleeve crew neck.' : '款式未說明，以短袖圓領示意。'}</em>` : '';
-    leg.innerHTML = (!d ? (en ? 'No print position given yet.' : '尚未提到印花位置。') : d.none ? (en ? 'No print.' : '不印花。') : d.pos.length ? d.pos.map((p, i) => `<span><b>${i + 1}</b>${esc(en ? p.en : p.zh)}${tbc[p.key] ? tbc[p.key][+en] : ''}</span>`).join('') : (en ? 'Artwork required; position not given yet.' : '需要圖案，位置尚未說明。')) + style;
+    leg.innerHTML = (!d ? (en ? 'No print position given yet.' : '尚未提到印花位置。') : d.none ? (en ? 'No print.' : '不印花。') : d.pos.length ? d.pos.map((p, i) => `<span><b>${i + 1}</b>${esc(en ? p.en : p.zh)}${tbc[p.key] ? tbc[p.key][+en] : ''}${drawn(r, p.key) ? '' : en ? ' (not marked on the drawing)' : '（圖上未標示）'}</span>`).join('') : d.onlyExcl ? '' : (en ? 'Artwork required; position not given yet.' : '需要圖案，位置尚未說明。'))
+      + (d && d.excl ? `<span>${en ? 'No print on: ' : '不印：'}${esc(d.excl.map(x => en ? x.en.toLowerCase() : x.zh).join(en ? ', ' : '、'))}</span>` : '') + style;
     const rs = rows(r, en), q = r.questions.slice(0, 4);
     cnt.textContent = en ? `${r.done} of ${r.total} quotation details captured` : `報價需要的 ${r.total} 項資料，已有 ${r.done} 項`;
     meter.style.width = r.done / r.total * 100 + '%';
@@ -192,12 +206,17 @@ let fillForm = () => {};
   };
   // 只把讀得準的值帶進詢價單；讀到但還不確定的，在詢價單上方說明原因
   $('#bf-send').onclick = () => {
-    const r = last, du = r.due, q = r.qty, why = [];
+    const r = last, du = r.due, q = r.qty, g = r.garment, ro = r.route, why = [];
     if (du && du.prec === 'month' && !du.past) why.push([`交期只說到 ${du.zh}，請選一天，或勾選「尚未確定」。`, `Your brief gives ${du.en} only. Please pick a day, or tick "Not yet fixed".`]);
     else if (du && du.past) why.push([`交期 ${du.date || du.zh} 已經過了，沒有帶入，請重新選擇。`, `The date in your brief (${du.date ? enDate(du.date) : du.en}) has passed, so it was not carried over. Please choose again.`]);
     else if (du && du.prec === 'vague') why.push(['交期還沒有確切日期，請選一天，或勾選「尚未確定」。', 'No exact date yet. Please pick a day, or tick "Not yet fixed".']);
+    else if (du && du.rolled) why.push([`今年的 ${du.rolled} 已經過了，交期沒有帶入，請確認年份後再選日期。`, `${du.rolled} has already passed this year, so the date was not carried over. Please confirm the year and pick a date.`]);
+    else if (du && du.to) why.push([`交期是一段期間（${du.date} 至 ${du.to}），請選定一天。`, `Your brief gives a date range (${enDate(du.date)} to ${enDate(du.to)}). Please pick one day.`]);
     if (q && !q.exact) why.push(['數量還需要確認，請填一個數字。', 'The quantity still needs confirming. Please enter one number.']);
-    fillForm({ cat: r.category || '', qty: q && q.exact ? q.n : '', date: du && du.prec === 'day' && !du.past ? du.iso : '', print: r.route ? ({ screen: 'screen', dtg: 'dtg', sub: 'sub' }[r.route.key] || 'ask') : r.deco?.none ? 'none' : '', msg: text(r, isEn()) }, true, why);
+    if (g && g.or) why.push(['品項還沒有決定，請選擇。', 'The garment is not decided yet. Please choose a product.']);
+    if (ro && ro.undecided) why.push(['印法還沒有決定，印花方式先留空。', 'The print method is not decided yet, so it has been left open.']);
+    // 只帶讀得準的值：數量要是單一確定的數字、交期要是沒過期也沒跨年推定的確切日期、印法還沒決定就留空
+    fillForm({ cat: g && g.or ? '' : r.category || '', qty: q && q.exact ? q.n : '', date: du && du.prec === 'day' && !du.past && !du.rolled && !du.to ? du.iso : '', print: ro ? (ro.undecided ? '' : ({ screen: 'screen', dtg: 'dtg', sub: 'sub' }[ro.key] || 'ask')) : r.deco?.none ? 'none' : '', msg: text(r, isEn()) }, true, why);
   };
   ta.value = EX[0][0][1];
 }
@@ -254,11 +273,19 @@ let fillForm = () => {};
   $('#enq-new').onclick = () => { form.reset(); setTbd(false); showFiles(); $$('.f', form).forEach(w => { w.classList.remove('bad', 'pre'); $('.err', w)?.remove(); }); sum.hidden = pre.hidden = true; done.hidden = true; form.hidden = false; F('company').focus(); };
   fillForm = (d, fromTool, why = []) => {
     done.hidden = true; form.hidden = false; sum.hidden = true;
-    const got = [];
+    const got = [], gone = [];
     const LAB = { cat: ['品項', 'product'], qty: ['數量', 'quantity'], date: ['希望交期', 'delivery date'], print: ['印花方式', 'print method'], msg: ['需求說明', 'requirements'] };
     if (d.date) setTbd(false);
-    for (const n in d) { if (d[n] === '' || d[n] == null) continue; F(n).value = d[n]; wrap(n).classList.add('pre'); if (wrap(n).classList.contains('bad')) check(n); got.push(n); }
-    if (fromTool) { pre.hidden = false; pre.innerHTML = bi(`已從開發單帶入：${got.map(n => LAB[n][0]).join('、')}。請補上公司與聯絡方式${got.length < 5 ? '，以及其餘欄位' : ''}。${why.map(w => w[0]).join('')}`, `Carried over from your brief: ${got.map(n => LAB[n][1]).join(', ')}. Please add your company and contact details${got.length < 5 ? ' and the remaining fields' : ''}. ${why.map(w => w[1]).join(' ')}`); }
+    for (const n in d) {
+      const w = wrap(n);
+      if (d[n] === '' || d[n] == null) {
+        // 從開發單帶入時，這次沒讀到的品項、數量、交期、印法要清回空白並拿掉藍底，不留上一張開發單的值；公司與聯絡人不在 d 裡，不會動到
+        if (fromTool) { if (F(n).value) gone.push(n); F(n).value = ''; w.classList.remove('pre'); if (w.classList.contains('bad')) check(n); }
+        continue;
+      }
+      F(n).value = d[n]; w.classList.add('pre'); if (w.classList.contains('bad')) check(n); got.push(n);
+    }
+    if (fromTool) { pre.hidden = false; pre.innerHTML = bi(`已從開發單帶入：${got.map(n => LAB[n][0]).join('、')}。${gone.length ? `${gone.map(n => LAB[n][0]).join('、')}這次沒有確定的值，已清空。` : ''}請補上公司與聯絡方式${got.length < 5 ? '，以及其餘欄位' : ''}。${why.map(w => w[0]).join('')}`, `Carried over from your brief: ${got.map(n => LAB[n][1]).join(', ')}. ${gone.length ? `No firm ${gone.map(n => LAB[n][1]).join(', ').replace(/, ([^,]+)$/, ' or $1')} this time, so ${gone.length > 1 ? 'those fields were' : 'that field was'} cleared. ` : ''}Please add your company and contact details${got.length < 5 ? ' and the remaining fields' : ''}. ${why.map(w => w[1]).join(' ')}`); }
     goEnq();
     setTimeout(() => F('company').focus({ preventScroll: true }), still ? 0 : 600);
   };

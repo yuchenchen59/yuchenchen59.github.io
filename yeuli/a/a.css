@@ -410,3 +410,9 @@ h1{font-size:clamp(34px,min(3.95vw,6.7vh),57px)}html[lang=en] h1{font-size:clamp
 .cap{align-self:start;padding-top:clamp(14px,calc((100svh - 620px)/3.6),96px)}
 .cap>div{align-self:start}
 }
+
+/* ---- 第 3 輪 ---- */
+/* 開發單右欄：左欄比較長的時候，資料列平均撐開，列表和按鈕之間不再空一大截 */
+@media(min-width:861px){.bf-sheet,.bf-rows{flex:1;display:flex;flex-direction:column}.bf-rows>div{flex:1 0 auto;align-content:center}.bf-end{margin-top:0}}
+/* 「報價需要的 9 項資料，已有 8 項」佔整列，1024 寬時「項」不會單獨落到下一行 */
+.bf-cnt{grid-column:1/-1}

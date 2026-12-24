@@ -45,13 +45,15 @@ if ('IntersectionObserver' in window) {
 
 /* 詢價表單 */
 const form = $('#form');
+/* 數量欄：和規格對照用同一套數字解析（3000、3,000、1萬2千、12k、300-500、3-5k）。讀不準就算格式錯誤，不猜 */
+const readQty = v => window.YP && window.YP.parseQty ? window.YP.parseQty(v) : (/^\d[\d,]*(?:\s*[-–~～]\s*\d[\d,]*)?$/.test(v) ? (([n, max]) => (n > 0 && (max == null || max > n) ? { n, max: max || null } : null))(v.replace(/,/g, '').split(/\s*[-–~～]\s*/).map(Number)) : null);
 const fields = [
   { id: 'company', zh: '公司名稱', en: 'Company', req: 1 },
   { id: 'name', zh: '聯絡人', en: 'Contact person', req: 1 },
   { id: 'email', zh: 'Email', en: 'Email', req: 1, test: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), bad: ['Email 格式不正確，例：name@company.com', 'Enter a valid email, e.g. name@company.com'] },
   { id: 'tel', zh: '電話', en: 'Phone', test: v => /^[+\d][\d\s\-()#]{5,}$/.test(v), bad: ['電話只能包含數字、空格與 + - ( ) #', 'Use digits, spaces and + - ( ) # only'] },
   { id: 'item', zh: '品項', en: 'Garment type', req: 1, pick: 1 },
-  { id: 'qty', zh: '數量', en: 'Quantity', req: 1, test: v => /^\d[\d,]*(?:\s*[-–~～]\s*\d[\d,]*)?$/.test(v) && +v.replace(/,/g, '').split(/\s*[-–~～]\s*/)[0] > 0, bad: ['請填大於 0 的整數，例：3000；還沒確定可以填範圍，例：300-500', 'Enter a whole number above 0, e.g. 3000, or a range such as 300-500'] },
+  { id: 'qty', zh: '數量', en: 'Quantity', req: 1, test: v => !!readQty(v), bad: ['請填大於 0 的整數，例：3000、1萬2千；還沒確定可以填範圍，例：300-500', 'Enter a whole number above 0, e.g. 3000 or 12k, or a range such as 300-500'] },
   { id: 'due', zh: '希望交期', en: 'Target delivery', req: 1 },
   { id: 'print', zh: '印花方式', en: 'Print method' },
   { id: 'msg', zh: '需求說明', en: 'Requirements', req: 1, test: v => v.length >= 10, bad: ['請至少寫 10 個字，說明布料、顏色或印花位置', 'Please write at least 10 characters about fabric, colours or print placement'] }
@@ -83,7 +85,7 @@ function note() {
 }
 function summary() {
   const val = f => f.el.tagName === 'SELECT' ? (f.el.value || f.id === 'print' ? f.el.selectedOptions[0].textContent : '') : f.el.value.trim();
-  const rows = fields.map(f => [L(f.zh, f.en), f.id === 'qty' ? f.el.value.trim().split(/\s*[-–~～]\s*/).map(x => (+x.replace(/,/g, '')).toLocaleString('en-US')).join('–') + L(' 件', ' pcs') : val(f)]);
+  const rows = fields.map(f => [L(f.zh, f.en), f.id === 'qty' ? (q => q ? q.n.toLocaleString('en-US') + (q.max ? '–' + q.max.toLocaleString('en-US') : '') + L(' 件', ' pcs') : f.el.value.trim())(readQty(f.el.value.trim())) : val(f)]);
   rows.push([L('附檔', 'Attachment'), fileIn.files[0] ? fileIn.files[0].name : '']);
   const dl = $('#sum'); dl.textContent = '';
   rows.forEach(([k, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v || L('未填', 'Not provided'); if (!v) dd.style.cssText = 'font-weight:400;color:#56554f'; d.append(dt, dd); dl.append(d); });
@@ -95,7 +97,10 @@ function fileName() {
   else fname.innerHTML = '<span class="zh">尚未選擇檔案</span><span class="en">No file chosen</span>';
 }
 fields.forEach(f => {
-  f.el.addEventListener('blur', () => { if (f.el.value.trim() || f.el.getAttribute('aria-invalid')) { check(f); if (!$('#errsum').hidden) errSummary(); } });
+  f.el.addEventListener('blur', () => {
+    if (f.id === 'qty') { const v = f.el.value.trim(), q = v && !/^\d[\d,]*(?:\s*[-–~～]\s*\d[\d,]*)?$/.test(v) && readQty(v); if (q) f.el.value = q.max ? `${q.n}-${q.max}` : String(q.n); } // 「1萬2千」離開欄位時改寫成 12000，讓客人看到我們怎麼讀
+    if (f.el.value.trim() || f.el.getAttribute('aria-invalid')) { check(f); if (!$('#errsum').hidden) errSummary(); }
+  });
   f.el.addEventListener('input', () => { f.el.closest('.f').classList.remove('filled'); if (f.el.getAttribute('aria-invalid')) { check(f); if (!$('#errsum').hidden) errSummary(); } });
 });
 fileIn.addEventListener('change', fileName);
@@ -122,7 +127,7 @@ window.YForm = {
       if (!v) { if (fromTool && box.classList.contains('filled')) { f.el.value = ''; box.classList.remove('filled'); } return; }
       f.el.value = v; box.classList.add('filled'); if (f.el.getAttribute('aria-invalid')) check(f);
     });
-    if (fromTool) { carried = true; blanks = ['item', 'qty', 'due'].filter(id => !fields.find(x => x.id === id).el.value.trim()); }
+    if (fromTool) { carried = true; blanks = ['item', 'qty', 'due'].concat(d.unsure || []).filter(id => !fields.find(x => x.id === id).el.value.trim()); }
     note(); errSummary(); go();
     setTimeout(() => $('#f-company').focus({ preventScroll: true }), still ? 0 : 600);
   }

@@ -105,7 +105,7 @@ if ('IntersectionObserver' in window) {
     KEYS.forEach(k => { const el = F(k), p = $('#e-' + k), code = errors[k]; if (!p) return; el.setAttribute('aria-invalid', !!code); el.closest('.f').classList.toggle('bad', !!code); p.hidden = !code; p.textContent = code ? T(...MSG[k][code]) : ''; });
     const bad = KEYS.filter(k => errors[k]);
     sum.hidden = !bad.length;
-    if (bad.length) sum.innerHTML = `<b>${T(`有 ${bad.length} 個欄位需要修正`, `${bad.length} field${bad.length === 1 ? ' needs' : 's need'} attention`)}</b><ul>${bad.map(k => `<li><a href="#f-${k}">${T(...LABEL[k])}：${T(...MSG[k][errors[k]])}</a></li>`).join('')}</ul>`;
+    if (bad.length) sum.innerHTML = `<b>${T(`有 ${bad.length} 個欄位需要修正`, `${bad.length} field${bad.length === 1 ? ' needs' : 's need'} attention`)}</b><ul>${bad.map(k => `<li><a href="#f-${k}">${T(...LABEL[k])}${T('：', ': ')}${T(...MSG[k][errors[k]])}</a></li>`).join('')}</ul>`;
   }
   const check = () => { const v = YP.validateEnquiry(read()); errors = v.errors; return v; };
   KEYS.forEach(k => { const h = () => { if (!shown) return; check(); paintErrors(); }; F(k).addEventListener('input', h); F(k).addEventListener('change', h); });

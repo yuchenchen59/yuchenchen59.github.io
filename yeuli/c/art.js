@@ -24,16 +24,16 @@ const skew = (cx, cy, deg, inner) => `<g transform="translate(${cx} ${cy}) skewX
 const INK = { white: '#f6f6f2', teal: '#10a694', lime: '#d9f93b', red: '#f0452a', yellow: '#f5c400', navy: '#1b2a4a', grey: '#8d949a' };
 
 /* ---------- 印花檢查的示範圖 ---------- */
-const n23 = centred('23', 300, 96, 330, 1.5).d, tpe = centred('TAIPEI', 300, 498, 40, 1.9).d;
+const n23 = centred('23', 300, 112, 280, 1.5).d, tpe = centred('TAIPEI', 300, 498, 40, 1.9).d;
 const yl = centred('YEULI', 300, 190, 150, 1.25), sub1 = centred('TAIPEI - TAIWAN', 300, 408, 34, 1.9).d, sub2 = centred('1996', 300, 96, 44, 2.2).d;
 const chev = (x, t) => `<path d="M${x} 110h${t}l170 190-170 190h${-t}l170-190z"/>`;
 const band = (i, c) => `<path fill="${c}" d="M${-95 + i * 70} 620L${205 + i * 70} -20h${i === 6 ? 400 : 70}L${(i === 6 ? 305 : -25) + i * 70} 620z"/>`;
 const shield = '<clipPath id="sh"><path d="M70 60H530V330C530 450 420 520 300 560 180 520 70 450 70 330Z"/></clipPath>';
 window.YART = [
-  { id: 'number', name: { zh: '胸號', en: 'Number' }, layers: [[INK.white, skew(300, 260, -8, stroke(n23, 92)) + stroke(tpe, 9)], [INK.red, skew(300, 260, -8, stroke(n23, 62))]] },
-  { id: 'wordmark', name: { zh: '字標細線', en: 'Wordmark' }, layers: [[INK.teal, stroke(yl.d, 40) + stroke(sub1, 6.5) + stroke(sub2, 8) + `<path d="M60 118H196M404 118H540M60 372H540M60 464H540" fill="none" stroke="currentColor" stroke-width="0.9"/>`]] },
+  { id: 'number', name: { zh: '胸號', en: 'Number' }, layers: [[INK.white, skew(300, 252, -8, stroke(n23, 84)) + stroke(tpe, 9)], [INK.red, skew(300, 252, -8, stroke(n23, 56))]] },
+  { id: 'wordmark', name: { zh: '字標細線', en: 'Wordmark' }, layers: [[INK.teal, stroke(yl.d, 40) + stroke(sub1, 6.5) + stroke(sub2, 8) + `<path d="M60 118H196M404 118H540M60 372H540M60 464H540" fill="none" stroke="currentColor" stroke-width="0.6"/>`]] },
   { id: 'chevron', name: { zh: '三色斜紋', en: 'Chevrons' }, layers: [[INK.red, `<g fill="currentColor">${chev(40, 92)}</g>`], [INK.yellow, `<g fill="currentColor">${chev(182, 92)}</g>`], [INK.white, `<g fill="currentColor">${chev(324, 92)}</g>`]] },
-  { id: 'block', name: { zh: '七色拼接', en: '7-colour block' }, flat: `<defs>${shield}</defs><g clip-path="url(#sh)"><rect width="600" height="600" fill="${INK.navy}"/>${[INK.navy, INK.teal, INK.lime, INK.white, INK.yellow, INK.red, INK.grey].map((c, i) => band(i, c)).join('')}</g>` },
+  { id: 'block', name: { zh: '七色拼接', en: '7-color block' }, flat: `<defs>${shield}</defs><g clip-path="url(#sh)"><rect width="600" height="600" fill="${INK.navy}"/>${[INK.navy, INK.teal, INK.lime, INK.white, INK.yellow, INK.red, INK.grey].map((c, i) => band(i, c)).join('')}</g>` },
   { id: 'gradient', name: { zh: '漸層', en: 'Gradient' }, gradient: true, flat: `<defs>${shield}<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3f6b"/><stop offset=".45" stop-color="#10a694"/><stop offset="1" stop-color="#d9f93b"/></linearGradient><linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f0452a"/><stop offset="1" stop-color="#f5c400" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#sh)"><rect width="600" height="600" fill="url(#g1)"/><path d="M-40 520L360 60h170L130 620z" fill="url(#g2)"/><path d="M-40 300L180 60h70L-40 400z" fill="#fff" fill-opacity=".28"/></g>` }
 ];
 window.YART.forEach(a => a.svg = a.flat || a.layers.map(l => `<g color="${l[0]}">${l[1]}</g>`).join(''));

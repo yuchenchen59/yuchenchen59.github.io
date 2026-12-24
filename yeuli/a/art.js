@@ -82,7 +82,7 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
       pc('b', PB, sew(PB) + cl('M0 11V374') + grain(-72, 150, 320) + notch('M0 11V4M0 374v7' + nt(AB, [.46, .58])) + lab(lx, 205, '後片 ×1', 'BACK ×1'), prB) +
       pc('sa', S, sew(S) + grain(-60, 50, 104) + notch('M0 0v-7M64 38l4.1-5.7M-64 38l-4.1-5.7M-74.5 44.5l-3.2-6.2') + lab(compact ? 24 : 16, compact ? 88 : 84, '袖片 ×2', compact ? 'SLEEVE' : 'SLEEVE ×2'), prS) +
       pc('sb', S, sew(S) + grain(-60, 50, 104) + notch('M0 0v-7M64 38l4.1-5.7M74.5 44.5l3.2-6.2M-64 38l-4.1-5.7'), prS) +
-      pc('f', PF, sew(PF) + cl('M0 47V374') + grain(-72, 150, 320) + notch('M0 47V40M0 374v7' + nt(AF, [.52])) + `<g class="cw"><path d="M-134 134H134M-134 127v14M134 127v14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lab(-70, 126, '胸寬 54', 'Chest 54')}</g>` + lab(lx, 205, '前片 ×1', 'FRONT ×1'), prF) +
+      pc('f', PF, sew(PF) + cl('M0 47V374') + grain(-72, 150, 320) + notch('M0 47V40M0 374v7' + nt(AF, [.52])) + `<g class="cw"><path d="M-134 134H134M-134 127v14M134 127v14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lab(compact ? -64 : -70, 126, '胸寬 54', 'Chest 54', compact ? 'font-size="24.5"' : '')}</g>` + lab(lx, 205, '前片 ×1', 'FRONT ×1'), prF) +
       pc('r', R, sew(R) + cl('M-120 0H120') + notch('M0-8v-7M0 8v7'), '', NAVY, '#fff');
 
     /* 尺寸標註與規格表（只在紙樣階段出現） */
@@ -129,7 +129,7 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
 
     const TR = [[.06, .16], [.335, .43], [.57, .66], [.86, .95]];
     function set(p) {
-      const cRaw = seg(p, ...TR[0]), pr = ez(seg(p, ...TR[1])), j = ez(seg(p, ...TR[2])), st = seg(p, .62, .69), fi = ez(seg(p, ...TR[3]));
+      const cRaw = seg(p, ...TR[0]), pr = ez(seg(p, ...TR[1])), jr = seg(p, ...TR[2]), j = ez(seg(jr, 0, .76)), st = seg(p, .64, .69), fi = ez(seg(p, ...TR[3]));
       layG.style.opacity = 1 - seg(cRaw, 0, .4);
       const kx = mix(x0 - 10, x1 + 10, cRaw);
       kn.setAttribute('transform', `translate(${kx} 0)`); kn.style.opacity = cRaw > 0 && cRaw < 1 ? .9 : 0;
@@ -141,8 +141,9 @@ ${mir(`<path class="st" d="${seamR}" ${ST}/><path class="st" d="M49 0L120 23" ${
         o.g.setAttribute('transform', `translate(${mix(a[0], b[0], j)} ${mix(a[1], b[1], j)}) rotate(${b[2] * j}) scale(${mix(1, b[3], j) * s} ${s})`);
       }
       clip.setAttribute('height', 460 * pr);
-      pcs.style.opacity = 1 - seg(j, .72, 1); pcs.style.visibility = j >= 1 ? 'hidden' : 'visible';
-      gf.style.opacity = seg(j, .62, .92);
+      // 車縫：裁片先收攏到位，成衣圖再蓋上來；裁片等成衣圖幾乎不透明才淡出，中間不會有兩張圖疊影
+      pcs.style.opacity = 1 - seg(jr, .93, 1); pcs.style.visibility = jr >= 1 ? 'hidden' : 'visible';
+      gf.style.opacity = seg(jr, .76, .95);
       gf.setAttribute('transform', `translate(${mix(sx, L.ff[0], fi)} ${mix(sy, L.ff[1], fi)}) scale(${mix(ss, L.ff[2], fi)})`);
       gb.style.opacity = seg(fi, .25, .9);
       gb.setAttribute('transform', `translate(${L.fb[0] + (1 - fi) * 50} ${L.fb[1]}) scale(${L.fb[2]})`);

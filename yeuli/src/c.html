@@ -1,0 +1,99 @@
+<title>C 宇張｜宇儷國際設計網站概念提案</title>
+<meta name="description" content="宇儷國際設計網站概念提案 C：給插畫家與文創品牌的版本，可以親手刮一張網版。非官方網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--k:#171717;--y:#ffc629;--m:#d4237c;--b:#2b62c9;--g:#12813f;--t-bg:#fff;--t-ink:#171717;--t-line:#d8d8d8;--t-accent:#d0207a;--t-field:#f5f5f5;--t-r:10px}
+body{background:#fff;color:var(--k);font:17px/1.7 "Chiron GoRound TC","Noto Sans TC",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.12;text-wrap:balance}h1{font-size:clamp(42px,5.4vw,78px);letter-spacing:-.01em}h2{font-size:clamp(32px,4.6vw,62px)}
+.w{max-width:1280px;margin:auto;padding-inline:max(20px,4vw)}a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
+.brand{font-weight:900;font-size:21px;text-decoration:none}header nav{display:flex;gap:8px}header nav a{text-decoration:none;font-weight:700;padding:10px 16px;border-radius:99px}header nav a:hover{background:#0000001a}header nav a:last-child{background:var(--k);color:#fff}
+/* 首屏：網版台 */
+.top{background:var(--y)}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:center;padding-block:14px clamp(36px,5vw,70px)}
+.bench p{font-size:18px;max-width:27em;margin-top:18px}
+.press{position:relative;width:100%;max-width:calc(100svh - 210px);min-width:min(100%,440px);justify-self:end;background:var(--k);border-radius:18px;padding:clamp(14px,1.8vw,24px);touch-action:pan-y}
+.frame{position:relative;aspect-ratio:1/1.02;background:#2a2a2a;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 10px #c69a5b,inset 0 0 0 12px #0006}
+.frame svg.a{position:absolute;left:12%;top:11%;width:76%;height:auto;aspect-ratio:1}
+.frame .ghost{position:absolute;inset:12px;background:#ffffff12;background-image:radial-gradient(#ffffff22 1px,transparent 1.3px);background-size:6px 6px}
+#sq{position:absolute;left:12px;right:12px;height:64px;margin-top:-32px;top:9%;touch-action:none;cursor:grab;border:0;padding:0;background:none;z-index:2}
+#sq:before{content:"";position:absolute;inset:8px 4% 24px;background:linear-gradient(#c98d4f,#a56d35);border-radius:8px 8px 3px 3px;box-shadow:0 8px 14px #0007}
+#sq:after{content:"按住往下刮";position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:900;color:#2a1604;font-size:16px;line-height:22px}
+#sq i{position:absolute;left:5%;right:5%;bottom:14px;height:12px;border-radius:0 0 5px 5px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;color:#fff;margin-top:14px;flex-wrap:wrap}
+.inks{display:flex;gap:8px;align-items:center}.inks i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;opacity:.3}.inks i.on{opacity:1;outline:3px solid var(--y);outline-offset:2px}.inks i.ok{opacity:1}
+.bar button{min-height:44px;border-radius:99px;border:2px solid #fff;background:none;color:#fff;padding:0 16px;font-weight:700}.bar button.hot{background:var(--m);border-color:var(--m)}
+/* 牆 */
+.wall{background:#fff;background-image:radial-gradient(#171717 2.4px,transparent 2.8px);background-size:56px 56px;padding-block:clamp(64px,8vw,120px)}
+.wall .box{background:#fff}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:36px}
+.frames button{background:var(--k);border:0;padding:clamp(10px,1.4vw,18px);border-radius:4px;box-shadow:0 14px 26px #0003;transition:transform .2s}.frames button:hover{transform:translateY(-6px) rotate(-1deg)}
+.frames svg{display:block;width:100%;aspect-ratio:.86;border-radius:2px}.frames span{display:block;color:#fff;font-weight:700;padding-top:8px;font-size:16px}
+.room{position:relative}.room img{width:100%;height:clamp(320px,58vw,760px);object-fit:cover;object-position:35% 50%}
+.room .card{background:var(--b);color:#fff;padding:clamp(24px,3.4vw,46px);max-width:560px;position:absolute;right:max(20px,4vw);bottom:-60px;border-radius:14px}
+.room .card h2{font-size:clamp(28px,3.2vw,42px)}.room .card p{margin-top:12px}
+.plus{background:var(--b);color:#fff;padding-block:clamp(110px,12vw,170px) clamp(64px,8vw,110px)}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center;margin-top:36px}
+.eq>div{background:#fff;color:var(--k);border-radius:16px;padding:26px;height:100%}.eq h3{font-size:26px;margin-bottom:6px}.eq b{font-size:64px;line-height:1;font-weight:900}
+.eq b:nth-of-type(1){color:var(--y)}.eq b:nth-of-type(2){color:#ff8cc4}
+.expo{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.expo p{border-top:3px solid #fff;padding-top:12px}
+.lab{background:var(--m);padding-block:clamp(64px,8vw,120px)}.lab .hd{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:32px}
+.brandside{padding-block:clamp(64px,8vw,120px)}.brandside .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center}
+.brandside img{border-radius:14px;width:100%}.brandside p{margin-top:16px}
+.end{background:var(--k);color:#fff;padding-block:clamp(64px,8vw,110px) 40px}.end p{margin-top:14px}
+.pill{display:inline-block;background:var(--y);color:var(--k);font-weight:900;text-decoration:none;padding:14px 24px;border-radius:99px;margin-top:22px}
+footer{font-size:14px;margin-top:64px;border-top:1px solid #ffffff55;padding-top:18px;color:#ddd}
+@media(max-width:820px){header nav a:not(:last-child){display:none}.bench{grid-template-columns:minmax(0,1fr);gap:20px}.bench p{font-size:17px;margin-top:10px}.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.room .card{position:static;border-radius:0;max-width:none;background:var(--k)}.plus{padding-top:64px}.press{max-width:none}.eq{grid-template-columns:1fr;gap:8px;justify-items:center}.eq>div{width:100%;height:auto}.lab .hd,.brandside .w,.expo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<!--BAR-->
+<main>
+<div class="top"><header class="w"><a class="brand" href="#">宇儷國際設計</a><nav><a href="#wall">圖牆</a><a href="#expo">聯名</a><a href="#lab">檢查我的圖</a></nav></header>
+<div class="w bench"><div><h1>你畫的圖，<br>我們做成衣服。</h1><p>先試一次：按住刮刀往下拉，一次刮一個顏色。工廠裡的網版印花也是這樣，一色一版，印對位了才算完成。</p></div>
+<div class="press"><div class="frame"><div class="ghost"></div><svg class="a" viewBox="0 0 600 600" role="img" aria-label="正在印的圖案"></svg><button id="sq" type="button" role="slider" aria-label="刮刀，按向下鍵印製" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical"><i></i></button></div>
+<div class="bar"><div class="inks" aria-hidden="true"></div><span id="msg" role="status" style="font-size:15px;margin-right:auto"></span><button type="button" id="auto" class="hot">幫我刮</button><button type="button" id="next">換一張圖</button></div></div></div></div>
+
+<section class="wall" id="wall"><div class="w"><h2><span class="box">掛上牆的，都能穿出門</span></h2><p style="max-width:34em;margin-top:14px"><span class="box">宇儷的樣品室有一整面圖案牆。這裡先掛四張示範圖，點一張就會送進下面的印花檢查。</span></p><div class="frames"></div></div></section>
+
+<div class="room"><img src="../img/room.jpg" alt="宇儷的樣品室：白色層架、成排布樣，左邊牆上掛滿裱框的圖案" loading="lazy"><div class="card"><h2>布樣、圖案和書，<br>都在這間</h2><p>先挑布，再決定怎麼印。樣品室在台北市大同區萬全街。</p></div></div>
+
+<section class="plus" id="expo"><div class="w"><h2>插畫家加上工廠</h2><div class="eq"><div><h3>你的圖</h3>手繪、書法、電腦稿都可以，向量檔最好。</div><b>+</b><div><h3>我們的布與印</h3>挑布、分色、打樣，網版、直噴、昇華依圖選用。</div><b>+</b><div><h3>同一批人做完</h3>裁剪、印花、車縫、整燙，不必自己找四家。</div></div>
+<div class="expo"><p><b>2022 臺灣文博會</b><br>宇儷的 IG 有完整的參展紀錄，並標記多位合作的創作者。</p><p><b>2023 臺灣文博會</b><br>用「宇張」書法標誌，和書法、插畫、印花工作室一起展出。</p></div><p style="font-size:15px;margin-top:22px">資料來源：<a href="https://www.instagram.com/yeulidesign/">Instagram @yeulidesign</a> 的貼文。現在的官網沒有提到這兩次參展。</p></div></section>
+
+<section class="lab" id="lab"><div class="w"><div class="hd"><h2>這張圖，<br>適合怎麼印？</h2><p>放上你的圖，看它有幾個顏色、線會不會太細、解析度夠不夠，再告訴你三種印法哪一種合適。</p></div><div class="tool" data-tool="print"></div></div></section>
+
+<section class="brandside"><div class="w"><img src="../img/print.jpg" alt="師傅用刮刀在網版上推過紅色油墨" loading="lazy"><div><h2>替大品牌做衣服的工廠，也接小量</h2><p>宇儷從 1996 年開始做成衣，通過 New Balance、ASICS 與 Reebok 的驗廠。官網寫明小量客製和大量代工都歡迎詢問，實際最低件數請直接問工廠。</p></div></div></section>
+<section class="end"><div class="w"><h2>帶一張圖來聊</h2><p>103 台北市大同區萬全街 23 號</p><a class="pill" href="https://yeuli.com/#contact">到官方網站詢問</a><footer>這是網站重新設計的概念提案，不是宇儷國際設計有限公司的官方網站。照片取自 yeuli.com，版權屬原公司。示範圖案為本提案原創。公司不會透過任何管道對外募集投資金額，可疑訊息請撥 165。</footer></div></section>
+</main>
+<!--TOOLS--><script>
+{
+const $=s=>document.querySelector(s),A=$('.frame .a'),sq=$('#sq'),flat=YART.filter(a=>!a.gradient),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let art=0,layer=0,y=0,done=[],raf=0;
+const TOP=9,BOT=91;
+function render(){
+ const L=flat[art].layers;
+ A.innerHTML=`<defs>${L.map((l,i)=>`<clipPath id="k${i}"><rect x="0" y="0" width="600" height="${i<layer?600:i===layer?y*600:0}"/></clipPath>`).join('')}</defs>`+L.map((l,i)=>`<g fill="${l[0]}" clip-path="url(#k${i})">${l[1]}</g>`).join('');
+ $('.inks').innerHTML=L.map((l,i)=>`<i style="background:${l[0]}" class="${i<layer?'ok':i===layer?'on':''}"></i>`).join('');
+ const fin=layer>=L.length;sq.style.top=TOP+(fin?0:y)*(BOT-TOP)+'%';sq.querySelector('i').style.background=fin?'#555':L[layer][0];sq.hidden=fin;
+ sq.setAttribute('aria-valuenow',Math.round(y*100));
+ $('#msg').textContent=fin?'印好了，四版都對上':`第 ${layer+1} 版，共 ${L.length} 版`;if(fin)$('#msg').textContent=`印好了，${L.length} 版都對上`;
+ $('#auto').textContent=fin?'再印一次':'幫我刮';
+}
+const clip=()=>{const r=A.querySelector(`#k${layer} rect`);if(r)r.setAttribute('height',y*600);sq.style.top=TOP+y*(BOT-TOP)+'%';sq.setAttribute('aria-valuenow',Math.round(y*100))};
+function move(v){y=Math.max(y,Math.min(1,v));if(y>=.985){layer++;y=0;render();return true}clip();return false}
+let grab=null;
+sq.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);sq.setPointerCapture(e.pointerId);grab={y0:e.clientY,v:y};sq.style.cursor='grabbing'});
+sq.addEventListener('pointermove',e=>{if(!grab)return;const h=$('.frame').clientHeight*(BOT-TOP)/100;if(move(grab.v+(e.clientY-grab.y0)/h))grab=null});
+const up=()=>{grab=null;sq.style.cursor=''};sq.addEventListener('pointerup',up);sq.addEventListener('pointercancel',up);
+sq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();move(y+.1)}});
+$('#auto').onclick=()=>{cancelAnimationFrame(raf);const n=flat[art].layers.length;if(layer>=n){layer=0;y=0;render()}if(still){layer=n;render();return}const step=()=>{const nx=move(y+.022);if(layer<n)raf=requestAnimationFrame(step)};step()};
+$('#next').onclick=()=>{cancelAnimationFrame(raf);art=(art+1)%flat.length;layer=0;y=0;render()};
+// 首次載入先印好第一版的一半，讓人看得懂在做什麼
+y=.52;render();
+const bg=['#ffffff','#ffc629','#ffffff'];
+$('.frames').innerHTML=YART.map((a,i)=>`<button type="button" data-i="${i}"><svg viewBox="0 -40 600 690" aria-hidden="true"><rect y="-40" width="600" height="690" fill="${['#2b62c9','#ffc629','#fff','#171717'][i]}"/>${a.svg}</svg><span>${a.name}</span></button>`).join('');
+document.querySelectorAll('.frames button').forEach(b=>b.onclick=()=>{YPRINT.pick(b.dataset.i);$('#lab').scrollIntoView({behavior:still?'auto':'smooth'})});
+}
+</script>
+</body></html>

@@ -1,0 +1,154 @@
+<title>A 打版｜宇儷國際設計網站概念提案</title>
+<meta name="description" content="宇儷國際設計網站概念提案 A：給品牌採購與開發人員的版本，以打版圖和開發單為主角。非官方網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#14171c;--paper:#fff;--blue:#1557d6;--line:#cfd6e2;--wash:#e8effc;--red:#d8232a;
+--t-bg:#fff;--t-ink:#14171c;--t-line:#cfd6e2;--t-accent:#1557d6;--t-field:#f5f8fe}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 Archivo,"Noto Sans TC",system-ui,sans-serif}
+.w{max-width:1280px;margin:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px)}h2{font-size:clamp(28px,3.6vw,46px)}
+a{color:inherit}
+header{position:sticky;top:40px;z-index:40;background:#fff;border-bottom:1px solid var(--ink)}
+header .w{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font-weight:900;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:20px}header nav a{text-decoration:none;font-size:15px;padding:12px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#lang{border:1px solid var(--ink);background:none;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border:0}
+.btn:hover{background:#0d43ab}
+html[lang=en] .zh,html:not([lang=en]) .en{display:none!important}
+/* 打版場景 */
+#scene{height:420svh;position:relative}
+.stage{position:sticky;top:100px;height:calc(100svh - 100px);overflow:hidden;color:#fff;background-color:var(--blue);background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:40px 40px}
+.stage .w{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:center}
+.cap{position:relative;height:320px}
+.cap>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+.cap>div.on{opacity:1;pointer-events:auto}
+.cap p{max-width:30em;font-size:17px}
+.cap .btn{align-self:flex-start;background:#fff;color:var(--ink)}.cap .btn:hover{background:var(--ink);color:#fff}
+#pat{width:100%;height:100%;max-height:78svh}
+#pat text{font:600 17px Archivo,"Noto Sans TC",sans-serif;fill:#fff}
+.steps{color:var(--ink);position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);background:#fff}
+.steps span{padding:10px max(12px,1.6vw);font-size:15px;font-weight:700;border-left:1px solid var(--line);position:relative;overflow:hidden}
+.steps span:first-child{border:0}.steps i{position:absolute;left:0;top:0;height:5px;background:var(--red);width:0}
+section{padding-block:clamp(64px,8vw,120px)}
+
+.proof .audits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:3px solid var(--ink)}
+.proof .audits>div{padding:22px 24px 6px 0}.proof .audits>div+div{border-left:1px solid var(--line);padding-left:24px}
+.proof .y{color:var(--blue);font-size:clamp(44px,7vw,104px);font-weight:800;font-stretch:75%;line-height:.95;font-variant-numeric:tabular-nums}
+.proof h3{font-size:22px;margin:10px 0 4px}.proof p{max-width:46em}
+.brands{columns:4;column-gap:24px;margin:26px 0 0;padding:0;list-style:none;border-top:1px solid var(--line);padding-top:18px}
+.brands li{padding:5px 0;font-weight:600;font-size:17px;break-inside:avoid}
+.src{font-size:14px;opacity:.85;margin-top:22px!important}
+.cap2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,44px) 24px;margin-top:44px}
+.cap2 figure{margin:0}.cap2 img{width:100%;height:100%;object-fit:cover}
+.cap2 .ph{overflow:hidden}.cap2 figcaption{padding-top:12px;border-top:3px solid var(--ink);margin-top:0}
+.cap2 h3{font-size:22px}
+.cap2 figure:nth-child(1){grid-column:1/8}.cap2 figure:nth-child(2){grid-column:8/13}
+.cap2 figure:nth-child(3){grid-column:1/6}.cap2 figure:nth-child(4){grid-column:6/13}
+.cap2 .ph{height:clamp(220px,30vw,410px)}
+.sheet{background:var(--wash)}.sheet .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;margin-bottom:32px}
+.hist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+.hist ol{list-style:none;margin:0;padding:0}.hist li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:3px solid var(--ink)}.hist b{font-size:24px;line-height:1.2;font-stretch:80%;font-variant-numeric:tabular-nums}
+.end{background:var(--ink);color:#fff}.end .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.end dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px}.end dt{opacity:.7}.end dd{margin:0}
+footer{background:var(--ink);color:#fff;border-top:1px solid #ffffff44;font-size:14px;padding:22px 0 40px}
+@media(max-width:860px){header nav{display:none}.stage .w{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;padding-bottom:62px}
+#pat{max-height:none;min-height:0}#pat text{font-size:26px}.cap{height:236px;order:2}.cap>div{justify-content:flex-start;gap:10px}.cap p{font-size:16px;line-height:1.6}.cap .btn{padding:11px 18px}
+.brands{columns:2}.cap2 figure:nth-child(n){grid-column:1/-1}.sheet .intro,.hist,.end .w{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:560px){.proof .audits{grid-template-columns:1fr}.proof .audits>div,.proof .audits>div+div{border-left:0;padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 18px}.proof .audits>div:first-child{border-top:0}.proof .y{color:var(--blue);grid-row:1/3;font-size:54px}.proof h3{margin:0}.hist li{grid-template-columns:78px minmax(0,1fr);gap:12px}header .w{gap:10px}header .btn{padding:11px 14px;font-size:15px}.steps span{font-size:14px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){#scene{height:auto}.stage{position:relative;top:0}}
+</style>
+</head>
+<body>
+<!--BAR-->
+<header><div class="w"><a class="brand" href="#top"><span class="zh">宇儷國際設計</span><span class="en">Yeuli International</span></a>
+<nav><a href="#proof"><span class="zh">驗廠紀錄</span><span class="en">Audits</span></a><a href="#how"><span class="zh">四道工序</span><span class="en">Process</span></a><a href="#history"><span class="zh">沿革</span><span class="en">History</span></a><a href="#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a></nav>
+<button id="lang" type="button"><span class="zh">English</span><span class="en" lang="zh-Hant">中文</span></button><a class="btn" href="#sheet"><span class="zh">寫開發單</span><span class="en">Start a brief</span></a></div></header>
+<main id="top">
+<div id="scene"><div class="stage"><div class="w">
+<div class="cap">
+<div class="on"><h1><span class="zh">運動服的設計、<br>打版與製造</span><span class="en">Sportswear, from pattern to packed</span></h1><p><span class="zh">宇儷在台北做成衣，1996 年到現在。往下捲，看一件上衣從紙樣變成成品。</span><span class="en">Garment making in Taipei since 1996. Scroll to see a tee go from paper pattern to finished piece.</span></p><a class="btn" href="#sheet"><span class="zh">寫一張開發單</span><span class="en">Start a brief</span></a></div>
+<div><h2><span class="zh">裁剪</span><span class="en">Cutting</span></h2><p><span class="zh">把版片排緊再下刀，布料用得越滿，單件成本越低。</span><span class="en">Panels are nested tightly before cutting. The fuller the fabric is used, the lower the unit cost.</span></p></div>
+<div><h2><span class="zh">印花</span><span class="en">Printing</span></h2><p><span class="zh">圖案在裁片還攤平的時候印上去。網版、數位直噴、數位昇華都做。</span><span class="en">Artwork goes on while the panels are still flat: screen print, digital direct print or dye sublimation.</span></p></div>
+<div><h2><span class="zh">車縫</span><span class="en">Sewing</span></h2><p><span class="zh">裁片接起來，細節車工有技術人員在現場指導。</span><span class="en">Panels are joined, with technicians on the floor supervising the detailed stitching.</span></p></div>
+<div><h2><span class="zh">整燙包裝</span><span class="en">Pressing and packing</span></h2><p><span class="zh">燙平、量尺寸，照客戶指定的方式包裝出貨。</span><span class="en">Pressed, measured and packed to the client’s specification.</span></p><a class="btn" href="#sheet"><span class="zh">換你的衣服上場</span><span class="en">Start yours</span></a></div>
+</div>
+<svg id="pat" viewBox="50 62 700 690" role="img" aria-label="上衣版片從攤平、印花、接縫到完成的示意動畫"></svg>
+</div><div class="steps"><span><i></i><span class="zh" style="padding:0;border:0">裁剪</span><span class="en" style="padding:0;border:0">Cut</span></span><span><i></i><span class="zh" style="padding:0;border:0">印花</span><span class="en" style="padding:0;border:0">Print</span></span><span><i></i><span class="zh" style="padding:0;border:0">車縫</span><span class="en" style="padding:0;border:0">Sew</span></span><span><i></i><span class="zh" style="padding:0;border:0">整燙</span><span class="en" style="padding:0;border:0">Press</span></span></div></div></div>
+
+<section class="proof" id="proof"><div class="w"><h2><span class="zh">三家國際品牌來驗過廠</span><span class="en">Audited by three global brands</span></h2>
+<div class="audits"><div><div class="y">2010</div><h3>New Balance</h3><p><span class="zh">通過驗廠認證</span><span class="en">Factory audit passed</span></p></div><div><div class="y">2013</div><h3>ASICS</h3><p><span class="zh">12 月通過，指定為台灣製造供應商</span><span class="en">Passed in December; appointed Taiwan supplier</span></p></div><div><div class="y">2026</div><h3>Reebok</h3><p><span class="zh">8 月通過，指定為台灣製造供應商</span><span class="en">Passed in August; appointed Taiwan supplier</span></p></div></div>
+<h3 style="margin-top:52px;font-size:20px"><span class="zh">官網列出的合作品牌</span><span class="en">Partner brands listed by the company</span></h3>
+<ul class="brands"><li>ASICS<li>Converse<li>FILA<li>K-Swiss<li>Le Coq Sportif<li>PONY<li>Lotto<li>Nautica<li>MLB<li>Playboy<li>Jeep<li>New Man<li>Bull Brand<li>Basset Hound<li>Big John<li>Bobson<li>Lee<li>ELLE<li>Betty Boop<li>New Balance</ul>
+<p class="src"><span class="zh">以上年份與品牌取自 yeuli.com。品牌名稱以文字列出，正式上線前請向各品牌確認能否公開使用名稱與標誌。</span><span class="en">Dates and brands as published on yeuli.com. Usage of brand names should be cleared with each brand before launch.</span></p></div></section>
+
+<section id="how"><div class="w"><h2><span class="zh">同一個團隊走完四道工序</span><span class="en">Four stages, one team</span></h2>
+<div class="cap2">
+<figure><div class="ph"><img src="../img/cut.jpg" alt="師傅戴著鋼絲手套，用電動圓刀裁切疊好的白布" loading="lazy"></div><figcaption><h3><span class="zh">裁剪</span><span class="en">Cutting</span></h3><p><span class="zh">整疊布一次裁出大量版片，先算好排版再下刀。</span><span class="en">Stacked fabric is cut in volume after the marker is planned.</span></p></figcaption></figure>
+<figure><div class="ph"><img src="../img/print.jpg" alt="手持刮刀在網版上推過紅色油墨" loading="lazy"></div><figcaption><h3><span class="zh">印花</span><span class="en">Printing</span></h3><p><span class="zh">傳統網版、數位直噴、數位昇華，以及各式印花素材。</span><span class="en">Screen print, digital direct print, dye sublimation and speciality inks.</span></p></figcaption></figure>
+<figure><div class="ph"><img src="../img/sew.jpg" alt="作業員在縫紉機前車縫黑色刷毛布" loading="lazy" style="object-position:40% 40%"></div><figcaption><h3><span class="zh">車縫</span><span class="en">Sewing</span></h3><p><span class="zh">指導員帶著做，品質在現場就看。</span><span class="en">Instructors work alongside sewers and check quality on the line.</span></p></figcaption></figure>
+<figure><div class="ph"><img src="../img/press.jpg" alt="蒸氣熨斗壓在印好圖案的黑色上衣" loading="lazy"></div><figcaption><h3><span class="zh">整燙包裝</span><span class="en">Pressing and packing</span></h3><p><span class="zh">整燙後依客戶指定方式包裝。</span><span class="en">Pressed, then packed to client specification.</span></p></figcaption></figure>
+</div></div></section>
+
+<section class="sheet" id="sheet"><div class="w"><div class="intro"><h2><span class="zh">講出需求，<br>開發單先寫好一半</span><span class="en">Describe it. The brief writes itself.</span></h2><p><span class="zh">客戶不必懂版型和印法。工具把一段話整理成業務和版師都看得懂的開發單，缺的資料直接列成問題，還能切成英文。</span><span class="en">Type in Chinese and get a structured development sheet, a list of missing details and an English version for your team.</span></p></div><div class="tool" data-tool="brief"></div></div></section>
+
+<section id="history"><div class="w hist"><h2><span class="zh">三十年，<br>從大同區開始</span><span class="en">Thirty years, starting in Datong</span></h2><ol>
+<li><b>1996</b><span><span class="zh">前身宇張公司在台北市大同區萬全街成立</span><span class="en">Founded as Yu Chang on Wanquan Street, Datong, Taipei</span></span>
+<li><b>1999</b><span><span class="zh">更名為宇儷國際設計有限公司</span><span class="en">Renamed Yeuli International Design Co., Ltd.</span></span>
+<li><b>2002</b><span><span class="zh">開始生產 New Balance 與 FILA</span><span class="en">Production begins for New Balance and FILA</span></span>
+<li><b>2005</b><span><span class="zh">承接 Jeep 服飾，設立五股廠</span><span class="en">Jeep apparel; Wugu factory opens</span></span>
+<li><b>2006</b><span><span class="zh">承接 Converse</span><span class="en">Production begins for Converse</span></span>
+<li><b>2020</b><span><span class="zh">完成國防部五件式運動服標案交貨</span><span class="en">Delivered five-piece sportswear for the Ministry of National Defense</span></span>
+<li><b>2022</b><span><span class="zh">得標國防部防寒夾克並完成交貨</span><span class="en">Won and delivered insulated jackets for the Ministry of National Defense</span></span>
+</ol></div></section>
+<section class="end" id="contact"><div class="w"><h2><span class="zh">帶著開發單來談，<br>第一次開會就能談打樣</span><span class="en">Bring the brief. Talk sampling at the first meeting.</span></h2><dl><dt><span class="zh">地址</span><span class="en">Address</span></dt><dd><span class="zh">103 台北市大同區萬全街 23 號</span><span class="en">No. 23, Wanquan St., Datong Dist., Taipei 103, Taiwan</span></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/yeulidesign/">@yeulidesign</a></dd><dt><span class="zh">正式詢價</span><span class="en">Enquiries</span></dt><dd><a href="https://yeuli.com/#contact"><span class="zh">官方網站的詢問表單</span><span class="en">Form on the official website</span></a></dd></dl></div></section>
+</main>
+<footer><div class="w"><span class="zh">這是網站重新設計的概念提案，不是宇儷國際設計有限公司的官方網站。照片取自 yeuli.com，版權屬原公司。公司不會透過任何管道對外募集投資金額，可疑訊息請撥 165。</span><span class="en">Concept redesign, not the official website. Photographs from yeuli.com belong to the company.</span></div></footer>
+<!--TOOLS--><script>
+{
+const root=document.documentElement;
+document.getElementById('lang').onclick=()=>{root.lang=root.lang==='en'?'zh-Hant-TW':'en'};
+// 版片：d 是縫合後的位置，t 是攤平時的位移與旋轉
+const body='M300 200C330 236 470 236 500 200L572 226C552 262 552 312 560 350V640H240V350C248 312 248 262 228 226Z';
+const sl='M228 226C186 244 150 300 128 384L212 412 240 350C248 312 248 262 228 226Z';
+const sr='M572 226C614 244 650 300 672 384L588 412 560 350C552 312 552 262 572 226Z';
+const rib='M300 200C330 236 470 236 500 200L486 188C462 218 338 218 314 188Z';
+const svg=document.getElementById('pat');
+const grain='<path d="M400 480V600M393 490L400 478 407 490M393 590L400 602 407 590" stroke-width="1.5"/>';
+const art=YART[0].svg;
+svg.innerHTML=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-opacity=".22"/></filter></defs>
+<g id="flat" fill="#fff" stroke="#1557d6" stroke-width="2.5" stroke-linejoin="round">
+<g data-p="sl"><path class="cut" d="${sl}"/><path class="seam" d="${sl}" stroke-width="1.2" stroke-dasharray="6 5" transform="translate(12 21) scale(.935)"/></g>
+<g data-p="sr"><path class="cut" d="${sr}"/><path class="seam" d="${sr}" stroke-width="1.2" stroke-dasharray="6 5" transform="translate(40 21) scale(.935)"/></g>
+<g data-p="body"><path class="cut" d="${body}"/><g class="seam">${grain}<path d="M252 350V628H548V350" stroke-width="1.2" stroke-dasharray="6 5" fill="none"/><path d="M240 480h14M560 480h-14" stroke-width="3"/></g><g id="pr" transform="translate(314 262) scale(.287)" stroke="none" opacity="0">${art}</g></g>
+<g data-p="rib"><path class="cut" d="${rib}"/></g></g>
+<g id="st" fill="none" stroke="#d8232a" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"><path d="M228 226C248 262 248 312 240 350"/><path d="M572 226C552 262 552 312 560 350"/><path d="M300 206C330 244 470 244 500 206"/><path d="M240 626H560"/><path d="M134 372L216 399M666 372L584 399"/></g>
+<path id="kn" d="M0 100V720" stroke="#ffd23c" stroke-width="4"/><g id="lb"><text x="400" y="694" text-anchor="middle" data-zh="前片，布紋向下" data-en="Front panel, grain down"></text><text x="112" y="622" text-anchor="middle" data-zh="左袖" data-en="Left sleeve"></text><text x="688" y="622" text-anchor="middle" data-zh="右袖" data-en="Right sleeve"></text><text x="400" y="92" text-anchor="middle" data-zh="領口羅紋" data-en="Neck rib"></text></g>
+<g id="dm" fill="none" stroke="#fff" stroke-width="2" opacity="0"><path d="M240 690H560M240 680V700M560 680V700M720 200V640M710 200H730M710 640H730"/><text x="400" y="722" text-anchor="middle" style="fill:#fff;stroke:none" data-zh="胸寬" data-en="Chest"></text><text x="708" y="424" text-anchor="end" style="fill:#fff;stroke:none" data-zh="衣長" data-en="Length"></text></g>`;
+const T={sl:[-54,150,-24,170,320],sr:[54,150,24,630,320],body:[0,22,0,400,400],rib:[0,-78,0,400,205]};
+const g=n=>svg.querySelector(`[data-p=${n}]`),cuts=[...svg.querySelectorAll('.cut')],seams=[...svg.querySelectorAll('.seam')],st=[...svg.querySelectorAll('#st path')];
+const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const caps=[...document.querySelectorAll('.cap>div')],bars=[...document.querySelectorAll('.steps i')];
+const scene=document.getElementById('scene'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function set(p){
+ const c=cl(p,.05,.27),pr=ez(cl(p,.3,.47)),jo=ez(cl(p,.5,.7)),se=cl(p,.64,.76),fi=cl(p,.8,.93);
+ for(const k in T){const[x,y,r,cx,cy]=T[k],q=1-jo;g(k).setAttribute('transform',`translate(${x*q} ${y*q}) rotate(${r*q} ${cx} ${cy})`)}
+ // 裁剪：先是虛線紙樣，刀線走過後變成實線裁片
+ const K=svg.querySelector('#kn');K.setAttribute('transform',`translate(${60+680*c} 0)`);K.style.opacity=c>0&&c<1?1:0;
+ cuts.forEach(e=>{e.style.strokeDasharray=c>=1?'none':c<=0?'7 6':'none';e.style.stroke=c<=0?'#fff':fi>.5?'#3c424d':'#0b2f86';e.style.fill=c>=1?(fi>0?`color-mix(in srgb,#14171c ${fi*100}%,#fff)`:'#fff'):`rgba(255,255,255,${.1+.9*c})`});
+ seams.forEach(e=>e.style.opacity=(1-jo)*(.35+.65*c));
+ const P=svg.querySelector('#pr');P.setAttribute('opacity',pr>0?1:0);P.style.clipPath=`inset(0 0 ${(1-pr)*100}% 0)`;
+ st.forEach((e,i)=>{e.style.opacity=se>0?1-fi*.75:0;e.style.clipPath=i==3?`inset(-9px ${(1-se)*100}% -9px 0)`:`inset(-9px -9px ${(1-se)*100}% -9px)`;e.style.stroke=fi>.5?'#6d7686':'#d8232a'});
+ svg.querySelector('#lb').style.opacity=1-cl(p,.48,.55);svg.querySelector('#dm').style.opacity=fi;
+ svg.querySelector('#flat').setAttribute('filter',fi>.98?'url(#sh)':'');
+ const k=p<.05?0:p<.29?1:p<.49?2:p<.78?3:4;caps.forEach((e,i)=>e.classList.toggle('on',i===k));
+ [[.05,.27],[.3,.47],[.5,.76],[.8,.93]].forEach((r,i)=>bars[i].style.width=cl(p,...r)*100+'%');
+}
+const txt=()=>svg.querySelectorAll('[data-zh]').forEach(e=>e.textContent=e.dataset[root.lang==='en'?'en':'zh']);txt();new MutationObserver(txt).observe(root,{attributes:true,attributeFilter:['lang']});
+let tick=0;const upd=()=>{tick=0;const r=scene.getBoundingClientRect(),top=100;set(cl((top-r.top)/(r.height-innerHeight+top),0,1))};
+if(still){set(1);caps.forEach((e,i)=>e.classList.toggle('on',!i))}else{addEventListener('scroll',()=>tick||(tick=requestAnimationFrame(upd)),{passive:true});addEventListener('resize',upd);upd()}
+}
+</script>
+</body></html>

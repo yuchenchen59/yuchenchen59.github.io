@@ -1,0 +1,97 @@
+<title>B 現場｜宇儷國際設計網站概念提案</title>
+<meta name="description" content="宇儷國際設計網站概念提案 B：給大單與公家標案的版本，以工廠現場照片為主角。非官方網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--red:#e11d1d;--k:#0d0d0d;--w:#fff;--t-bg:#fff;--t-ink:#0d0d0d;--t-line:#cfcfcf;--t-accent:#d01616;--t-field:#f4f4f4}
+body{background:var(--k);color:var(--w);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,76px)}a{color:inherit}.num{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.w{max-width:1360px;margin:auto;padding-inline:max(20px,4.5vw)}
+.hero{position:relative;min-height:calc(100svh - 40px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0d0d8c,transparent 24%,transparent 38%,#0d0d0dd9 78%,#0d0d0d)}
+.hero>div,.hero>header{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(20px,4.5vw)}
+.brand{font-weight:900;font-size:20px;text-decoration:none}
+header nav{display:flex;gap:26px;font-weight:700;font-size:16px}header nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}header nav a:hover{border-color:var(--red)}
+.hero .big{align-self:end;width:100%;padding-bottom:26px}
+h1{font-size:clamp(46px,10.2vw,158px);letter-spacing:-.03em;line-height:.98}
+.count{background:var(--red);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 26px;align-items:center;padding:16px max(20px,4.5vw)}
+.count .num{font-size:clamp(44px,6vw,84px);line-height:.9;min-width:2em}
+.count p{font-size:16px;line-height:1.5}
+.btn{display:inline-block;background:#fff;color:#0d0d0d;font-weight:900;text-decoration:none;padding:14px 22px;white-space:nowrap}
+.btn:hover{background:#0d0d0d;color:#fff}
+/* 產線：原生橫向捲動 */
+.line{padding-top:clamp(70px,9vw,140px)}
+.line .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+.arrows{display:flex;gap:8px}.arrows button{width:56px;height:56px;border:2px solid #fff;background:none;font-size:24px;line-height:1}.arrows button:hover{background:var(--red);border-color:var(--red)}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;position:relative}.reel::-webkit-scrollbar{display:none}
+.reel article{flex:0 0 min(88vw,1180px);scroll-snap-align:start;position:relative;height:min(66svh,620px);overflow:hidden}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel article:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d)}
+.reel .t{position:absolute;z-index:1;left:clamp(20px,3vw,44px);right:20px;bottom:clamp(20px,3vw,40px);max-width:32em}
+.reel h3{font-size:clamp(52px,9vw,132px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:10px}
+.seam{display:block;width:100%;height:44px;background:var(--k)}
+/* 年表 */
+.years{background:var(--red);padding-block:clamp(70px,9vw,140px)}
+.years ol{list-style:none;margin:40px 0 0;padding:0}
+.years li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 40px;align-items:center;border-top:3px solid #0d0d0d;padding:14px 0 18px}
+.years .num{font-size:clamp(76px,15vw,220px);line-height:.8;letter-spacing:-.02em;padding:.08em 0}
+.years h3{font-size:clamp(21px,2.4vw,32px);font-weight:900;line-height:1.3}.years p{font-size:17px;max-width:34em}
+.scale{background:#fff;color:#0d0d0d;padding-block:clamp(70px,9vw,140px)}
+.scale .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;margin-bottom:36px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;background:#0d0d0d;color:#fff}
+.facts div{padding:30px max(20px,2.4vw);border-left:1px solid #444}.facts div:first-child{border:0}.facts .num{display:block;font-size:clamp(50px,6.4vw,96px);line-height:.95}
+.end{position:relative;padding-block:clamp(90px,12vw,190px);background:#0d0d0d url(../img/room.jpg) center 30%/cover}
+.end:before{content:"";position:absolute;inset:0;background:#0d0d0dc4}.end .w{position:relative;display:grid;gap:26px;justify-items:start}
+footer{font-size:14px;padding:24px 0 44px;color:#ddd}
+@media(max-width:760px){header nav a:not(:last-child){display:none}.count{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}.count .btn{grid-column:1/-1;text-align:center}.count p{font-size:15px}.arrows{display:none}.years li{grid-template-columns:minmax(0,1fr)}.years .num{font-size:33vw}.scale .top{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(odd){border-left:0}.facts div:nth-child(n+3){border-top:1px solid #444}.hero>img{object-position:54% 50%}}
+</style>
+</head>
+<body>
+<!--BAR-->
+<main>
+<div class="hero"><img src="../img/press.jpg" srcset="../img/press-s.jpg 960w,../img/press.jpg 1920w" sizes="(max-aspect-ratio:1/1) 180vh,100vw" alt="纏著紅布的蒸氣熨斗壓在印好圖案的黑色上衣上" fetchpriority="high">
+<header><a class="brand" href="#">宇儷國際設計</a><nav><a href="#line">產線</a><a href="#years">做過的案子</a><a href="#tender">標案工具</a><a href="#contact">聯絡</a></nav></header>
+<div class="big w"><h1>在台灣，<br>把衣服做完。</h1></div>
+<div class="count"><span class="num" id="n">0.00</span><p>你打開這一頁之後，宇儷大約做好的件數。<br>用官網公布的年產能 70 萬件平均換算，不是即時產線資料。</p><a class="btn" href="#tender">拆解一份標案</a></div></div>
+
+<section class="line" id="line"><div class="w hd"><h2>一件衣服，走四站</h2><div class="arrows"><button type="button" aria-label="上一站">←</button><button type="button" aria-label="下一站">→</button></div></div>
+<div class="reel" tabindex="0" aria-label="四道工序，可左右捲動">
+<article><img src="../img/cut.jpg" alt="電動圓刀裁切疊好的白布"><div class="t"><h3>裁</h3><p>一整疊布一次裁開。版片排得越緊，浪費的布越少。</p></div></article>
+<article><img src="../img/print.jpg" alt="刮刀在網版上推過紅色油墨" loading="lazy"><div class="t"><h3>印</h3><p>網版靠手勁，數位靠機器。直噴和昇華也都做。</p></div></article>
+<article><img src="../img/sew.jpg" alt="作業員在縫紉機前車縫黑色布料" loading="lazy"><div class="t"><h3>車</h3><p>指導員站在旁邊教，品質在機台前就看，不等到最後。</p></div></article>
+<article><img src="../img/press.jpg" alt="蒸氣熨斗整燙印好的上衣" loading="lazy"><div class="t"><h3>燙</h3><p>燙平、照客戶指定的方式包裝，送到手上。</p></div></article>
+</div>
+<svg class="seam" id="seam" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#e11d1d" stroke-width="4" stroke-dasharray="22 12" stroke-linecap="round"/></svg></section>
+
+<section class="years" id="years"><div class="w"><h2>驗過廠，<br>也交過軍方的貨</h2><ol>
+<li><span class="num">2010</span><div><h3>New Balance 驗廠通過</h3><p>從 2002 年開始生產，八年後通過認證。</p></div>
+<li><span class="num">2013</span><div><h3>ASICS 驗廠通過</h3><p>指定為台灣製造供應商。</p></div>
+<li><span class="num">2020</span><div><h3>國防部五件式運動服</h3><p>6 月通過評選並完成交貨。</p></div>
+<li><span class="num">2022</span><div><h3>國防部防寒夾克</h3><p>5 月得標，完成生產與交貨。</p></div>
+<li><span class="num">2026</span><div><h3>Reebok 驗廠通過</h3><p>8 月通過，指定為台灣製造供應商。</p></div>
+</ol><p style="margin-top:26px;font-size:15px">年份與內容取自 yeuli.com 的公司沿革。</p></div></section>
+
+<div class="facts"><div><span class="num">1996</span>在台北市大同區成立</div><div><span class="num">70 萬</span>件，官網公布的年產能</div><div><span class="num">2005</span>設立五股廠</div><div><span class="num">4</span>道工序：裁剪、印花、車縫、整燙包裝</div></div>
+
+<section class="scale" id="tender"><div class="w"><div class="top"><h2>標案條款，<br>先拆成要做的事</h2><p>規格書條款多，漏看一條就可能被退件。把條款貼進來，工具會抓出數量、交期、檢驗標準和罰則，算出每天要做幾件，再對照宇儷已經有的紀錄。</p></div><div class="tool" data-tool="tender"></div></div></section>
+
+<section class="end" id="contact"><div class="w"><h2>大貨要穩，<br>先來看現場。</h2><p>103 台北市大同區萬全街 23 號</p><a class="btn" href="https://yeuli.com/#contact">到官方網站詢問</a></div></section>
+</main>
+<footer><div class="w">這是網站重新設計的概念提案，不是宇儷國際設計有限公司的官方網站。照片取自 yeuli.com，版權屬原公司。公司不會透過任何管道對外募集投資金額，可疑訊息請撥 165。</div></footer>
+<!--TOOLS--><script>
+{
+const n=document.getElementById('n'),t0=Date.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rate=700000/365/86400; // 件/秒
+const tick=()=>n.textContent=((Date.now()-t0)/1000*rate).toFixed(2);tick();setInterval(tick,still?5000:500);
+const reel=document.querySelector('.reel'),go=d=>reel.scrollBy({left:d*reel.firstElementChild.offsetWidth,behavior:still?'auto':'smooth'});
+const[a,b]=document.querySelectorAll('.arrows button');a.onclick=()=>go(-1);b.onclick=()=>go(1);
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+// 縫線跟著橫向捲動往前車
+const s=document.getElementById('seam'),p=s.firstElementChild;
+const draw=()=>{const w=s.clientWidth;s.setAttribute('viewBox',`0 0 ${w} 44`);const k=reel.scrollLeft/(reel.scrollWidth-reel.clientWidth||1);p.setAttribute('d',`M0 22H${Math.max(60,w*(.25+.75*k))}`)};
+reel.addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+}
+</script>
+</body></html>
